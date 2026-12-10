@@ -14,7 +14,7 @@
 
   /* ======================= PEX Detail ======================= */
   tiles('#pexTiles', [
-    T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal' }),
+    T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', sug: 'Suggested by PEX workforce insights (Nov 26). Needs approval before build.' }),
     T('Onboarding QA (Critical)', '94%', 'Goal 98%', 'g', 'Audited onboarding transactions with no critical error. Already a PEX metric.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),
     T('Onboarding QA (Overall)', '89%', 'Goal 98%', 'g', 'Covers the rest of the QA form. Stricter than critical.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),
     T('Cases per New Hire', '1.3', 'Lower is better', 'g', 'Onboarding cases from new hires and their managers, divided by new hires that month.', { phase: 'p1', src: 'ServiceNow + Workday via Helix', type: 'Ratio, KPI + trend' }),
@@ -37,7 +37,7 @@
   V.line('#pexLoad', { x: months, xField: 'Month', dim: 'Cases', measure: 'Onboarding cases (sample)', format: 'int', height: 270, markers: true, zero: false,
     series: [{ name: 'Received', values: [210, 190, 240, 255, 280, 310, 260, 235, 270], color: '#4E79A7' }, { name: 'Closed', values: [195, 200, 225, 250, 265, 300, 270, 230, 255], color: '#BAB0AC', dashed: true }] });
   $('#pexFuture').innerHTML = [
-    ['Tier 0: AI Deflection', 'Questions Sidekick or myHR answers so no case is opened. PEX is still defining this'],
+    ['Tier 0: AI Deflection <span class="t-ph sug" style="float:none;margin-left:4px">Suggested</span>', 'Questions Sidekick or myHR answers so no case is opened. PEX is still defining this; needs approval'],
     ['Tier 1: Resolved by PEX', 'Cases the PEX team resolves in the system, and how fast'],
     ['Escalated to Tier 2', 'Share of cases that need the next level of support'],
     ['Clean Start Rate', 'Start date held, no critical QA error and laptop by Day 1, all for the same new hire'],

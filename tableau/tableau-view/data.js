@@ -48,7 +48,7 @@ window.ONBD = {
     ] },
     { key: 'pex', label: 'PEX', sub: 'From offer accepted', cols: 3, tiles: [
       { name: 'Cases Resolved in SLA', phase: 'p1', value: '88%', target: 'Goal 90%', gap: 'TET', kind: 'sample', status: 'g',
-        src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', note: 'Total elapsed time (TET): share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership.' },
+        src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', sug: 'Suggested by PEX workforce insights (Nov 26). Needs approval before build.', note: 'Total elapsed time (TET): share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership.' },
       { name: 'Onboarding QA', phase: 'p1', value: '94%', target: 'Goal 98%', kind: 'sample', status: 'g',
         src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal', note: 'Audited onboarding transactions with no critical error. Already a PEX metric (critical and overall).' },
       { name: 'Onboarding Cases per New Hire', phase: 'p1', value: '1.3', target: 'Lower is better', kind: 'sample', status: 'g',

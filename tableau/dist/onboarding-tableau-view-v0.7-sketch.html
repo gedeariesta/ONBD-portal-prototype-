@@ -92,6 +92,7 @@
   /* phase tags */
   .ph { display: inline-block; font-size: 11px; line-height: 15px; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 9px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
   .ph.p1 { color: #2E7D32; } .ph.tbc { color: #9A6B00; } .ph.ns { color: #6B6B6B; border-style: dashed; }
+  .ph.sug { color: #B85C00; border-style: dotted; }
 
   /* ---------- Tables ---------- */
   table.t { width: 100%; border-collapse: collapse; font-size: 17px; background: rgba(255,255,255,.75); }
@@ -178,8 +179,23 @@
   <h1>Onboarding Tableau View, v0.7 sketch</h1>
   <div class="sub">Onboarding Reimagined | work in progress, a starting point for discussion | updated Nov 2026</div>
   <p style="margin-top:12px">A draft of what an onboarding dashboard could show. The measures and layout don't depend on a particular tool: Tableau, Looker or Power BI could all build it. Dashboard work starts March 4, once the new survey questions are live.</p>
-  <p class="key" style="margin-top:6px"><span class="ph p1">Phase 1</span> possible by March, data exists or flows through Helix &nbsp; <span class="ph tbc">TBC</span> data exists, path into Helix unclear &nbsp; <span class="ph ns">Later</span> needs data that isn't captured yet (around 2028)</p>
-  <p style="margin-top:10px"><b>After the PEX walkthrough (Nov 26):</b> PEX's QA, cases, CSAT, chat-to-case and total elapsed time (TET) already exist and will sit in Helix, so they move to Phase 1. TET joins the PEX tiles, because PEX leadership tracks it. Start Date Held probably isn't PEX's to own, so it stays on PEX Detail as "owner to confirm".</p>
+  <p class="key" style="margin-top:6px"><span class="ph p1">Phase 1</span> possible by March, data exists or flows through Helix &nbsp; <span class="ph tbc">TBC</span> data exists, path into Helix unclear &nbsp; <span class="ph ns">Later</span> needs data that isn't captured yet (around 2028) &nbsp; <span class="ph sug">Suggested</span> recommended by PEX workforce insights, needs approval</p>
+  <p style="margin-top:10px"><b>After the PEX walkthrough (Nov 26)</b></p>
+  <div class="two" style="max-width:1100px">
+    <div><p class="muted" style="margin:0">Confirmed, now in the sketch</p>
+      <ul class="rules" style="margin-top:2px">
+        <li>QA, cases per new hire, chat-to-case, CSAT and response rate already exist. All sit in Helix, so they're Phase 1.</li>
+        <li>ServiceNow (cases, chats) and Workday (people, dates) both already flow into Helix.</li>
+        <li>Start dates are likely in Workday and can be split by region. PEX probably doesn't own them, so the owner is still to confirm.</li>
+        <li>Helix doesn't usually hold day-to-day data. A daily Workday refresh may do for PEX Operations (being checked).</li>
+      </ul></div>
+    <div><p class="muted" style="margin:0">Recommended, needs approval <span class="ph sug">Suggested</span></p>
+      <ul class="rules" style="margin-top:2px">
+        <li>Add TET (cases resolved within SLA), a top PEX leadership metric.</li>
+        <li>Use TET for "Where Delays Happen", only for steps PEX owns.</li>
+        <li>Treat self-service as AI deflection through Sidekick. PEX is still defining it.</li>
+      </ul></div>
+  </div>
   <p style="margin-top:10px"><b>Nov update:</b> section 1 now follows the layout of the dashboards already on the HR Analytics Tableau site, shows all three pages PEX would use (Executive View, PEX Detail, PEX Operations), and has a short "How to describe it" note under each page.</p>
   <p style="margin-top:10px">What changed since v0.6:</p>
   <ul class="rules" style="margin-top:2px">
@@ -256,7 +272,7 @@
             <div>
               <div class="grp-title"><span><span class="n">4</span>PEX</span><small>__ of 3 at goal</small></div>
               <div class="tiles r3" style="grid-template-columns: 1fr 1fr 1fr">
-                <div class="bx thin tile g"><span class="nm">Cases Resolved in SLA<span class="ph p1">Phase 1</span></span><span class="v">__% <small>vs 90%</small></span><span class="meta">total elapsed time (TET)</span></div>
+                <div class="bx thin tile g"><span class="nm">Cases Resolved in SLA<span class="ph p1">Phase 1</span><span class="ph sug">Suggested</span></span><span class="v">__% <small>vs 90%</small></span><span class="meta">total elapsed time (TET)</span></div>
                 <div class="bx thin tile g"><span class="nm">Onboarding QA<span class="ph p1">Phase 1</span></span><span class="v">__% <small>vs 98%</small></span><span class="meta">critical errors, already tracked</span></div>
                 <div class="bx thin tile g"><span class="nm">Cases per New Hire<span class="ph p1">Phase 1</span></span><span class="v">__</span><span class="meta">lower is better</span></div>
               </div>
@@ -341,7 +357,7 @@
             <div>
               <div class="grp-title"><span><span class="n">1</span>Headline</span><small>PEX's own goals</small></div>
               <div class="tiles r5" style="grid-template-columns: repeat(6, 1fr)">
-                <div class="bx thin tile g"><span class="nm">Cases in SLA (TET)<span class="tag std">take</span><span class="ph p1">Phase 1</span></span><span class="v">__% <small>goal 90%</small></span><span class="meta">resolved within the time promised</span></div>
+                <div class="bx thin tile g"><span class="nm">Cases in SLA (TET)<span class="tag std">take</span><span class="ph p1">Phase 1</span><span class="ph sug">Suggested</span></span><span class="v">__% <small>goal 90%</small></span><span class="meta">resolved within the time promised</span></div>
                 <div class="bx thin tile g"><span class="nm">QA (Critical)<span class="tag std">take</span><span class="ph p1">Phase 1</span></span><span class="v">__% <small>goal 98%</small></span><span class="meta">audits with no critical error</span></div>
                 <div class="bx thin tile g"><span class="nm">QA (Overall)<span class="tag std">take</span><span class="ph p1">Phase 1</span></span><span class="v">__% <small>goal 98%</small></span><span class="meta">the rest of the QA form</span></div>
                 <div class="bx thin tile g"><span class="nm">Cases per New Hire<span class="tag comb">combine</span><span class="ph p1">Phase 1</span></span><span class="v">__</span><span class="meta">lower is better</span></div>
@@ -353,7 +369,7 @@
 
           <div class="row r3" style="grid-template-columns: 1.4fr 1fr 1fr">
             <div>
-              <div class="grp-title"><span><span class="n">2</span>Where Delays Happen</span><small>% resolved within SLA (TET), by step</small></div>
+              <div class="grp-title"><span><span class="n">2</span>Where Delays Happen<span class="ph sug">Suggested</span></span><small>% resolved within SLA (TET), by step</small></div>
               <div class="bx thin" style="padding-top:26px">
                 <div class="bars">
                   <span>Background check</span><div class="track first"><div class="bar" style="width:93%"></div></div><span class="pct">__%</span>
@@ -395,7 +411,7 @@
             <div>
               <div class="grp-title"><span><span class="n">6</span>Future Measures</span><small>once the new support model and portal are live</small></div>
               <div class="tiles" style="grid-template-columns: 1fr 1fr 1fr">
-                <div class="bx thin tile dash" style="min-height:84px"><span class="nm">Tier 0: AI Deflection<span class="tag cust">new</span></span><span class="meta">questions Sidekick answers so no case is opened. Being worked out</span></div>
+                <div class="bx thin tile dash" style="min-height:84px"><span class="nm">Tier 0: AI Deflection<span class="tag cust">new</span><span class="ph sug">Suggested</span></span><span class="meta">questions Sidekick answers so no case is opened. Being worked out</span></div>
                 <div class="bx thin tile dash" style="min-height:84px"><span class="nm">Tier 1: Resolved by PEX<span class="tag cust">new</span></span><span class="meta">resolved by the PEX team, and how fast</span></div>
                 <div class="bx thin tile dash" style="min-height:84px"><span class="nm">Escalated to Tier 2<span class="tag cust">new</span></span><span class="meta">cases that need the next level</span></div>
                 <div class="bx thin tile dash" style="min-height:84px"><span class="nm">Clean Start Rate<span class="tag comb">combine</span></span><span class="meta">date held, no critical QA error, laptop by Day 1</span></div>
@@ -602,11 +618,11 @@
   <div class="wide">
   <table class="t">
     <tr><th style="width:19%">Measure</th><th class="w">How</th><th>Built from</th><th style="width:15%">PEX target today</th><th class="w">Where</th></tr>
-    <tr><td>Cases Resolved in SLA (TET)</td><td><span class="tag std">take</span></td><td>Total elapsed time: share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership</td><td>80% min, 90% goal</td><td>Tile</td></tr>
+    <tr><td>Cases Resolved in SLA (TET) <span class="ph sug">Suggested</span></td><td><span class="tag std">take</span></td><td>Total elapsed time: share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership</td><td>80% min, 90% goal</td><td>Tile</td></tr>
     <tr><td>Onboarding QA</td><td><span class="tag std">take</span></td><td>Already a PEX metric, critical and overall</td><td>85% min, 98% goal</td><td>Tile (critical), detail (both)</td></tr>
     <tr><td>Start Date Held, Days Shifted</td><td><span class="tag comb">combine</span></td><td>Original vs actual start date, plus days shifted. PEX probably doesn't set start dates, so the owner is still to confirm. Likely Workday, which is already in Helix</td><td>90% goal, if it stays</td><td>Detail</td></tr>
     <tr><td>Cases per New Hire</td><td><span class="tag comb">combine</span></td><td>Onboarding cases from new hires and their managers (ServiceNow), divided by new hires that month (Workday)</td><td>None yet. Lower is better</td><td>Tile</td></tr>
-    <tr><td>TET by Step</td><td><span class="tag std">take</span></td><td>% resolved within SLA for each step PEX owns after offer accepted, starting with background checks</td><td>80% min, 90% goal</td><td>Detail</td></tr>
+    <tr><td>TET by Step <span class="ph sug">Suggested</span></td><td><span class="tag std">take</span></td><td>% resolved within SLA for each step PEX owns after offer accepted, starting with background checks</td><td>80% min, 90% goal</td><td>Detail</td></tr>
     <tr><td>HR-Raised %</td><td><span class="tag std">take</span></td><td>Share of onboarding cases HR opened on someone's behalf. High means people aren't self-serving</td><td>5% max, 2% goal</td><td>Detail</td></tr>
     <tr><td>Chat-to-Case Conversion</td><td><span class="tag std">take</span></td><td>Onboarding chats that had to become a case</td><td>None set</td><td>Detail</td></tr>
     <tr><td>Onboarding Case CSAT</td><td><span class="tag std">take</span></td><td>% satisfied out of responses, with the response rate beside it</td><td>50% min, 85% goal; 5% response</td><td>Detail</td></tr>

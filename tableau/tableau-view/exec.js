@@ -23,13 +23,13 @@
 
   /* ---------------- KPI strip ---------------- */
   function tileHtml(t) {
-    const rows = [['Measure', t.name], ['Phase', PH[t.phase] || '-'], ['Value', t.pulse ? 'See tile' : t.value + (t.kind === 'sample' ? ' (sample)' : '')], ['Data Status', ST_LONG[t.status]], ['Source', t.src], ['Field Type', t.type], ['Note', t.note]];
+    const rows = [['Measure', t.name], ['Phase', PH[t.phase] || '-']].concat(t.sug ? [['Approval', t.sug]] : []).concat([ ['Value', t.pulse ? 'See tile' : t.value + (t.kind === 'sample' ? ' (sample)' : '')], ['Data Status', ST_LONG[t.status]], ['Source', t.src], ['Field Type', t.type], ['Note', t.note]]);
     const body = t.pulse
       ? `<div class="pulse">${t.pulse.map(([k, v]) => v == null ? `<div class="opt"><b>-</b><span>${k} (opt.)</span></div>` : `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}<span class="t-tgt" style="padding-bottom:1px">${esc(t.target)}</span></div>`
       : `<div class="t-row"><span class="t-val" ${t.id ? `id="v-${t.id}"` : ''}>${esc(t.value)}</span><span class="t-tgt">${esc(t.target)}</span>${t.gap ? `<span class="t-gap">${esc(t.gap)}</span>` : ''}</div>`;
     const src = t.kind === 'real' ? (t.foot ? `${esc(t.foot)}<br>${esc(t.period)}` : esc(t.period)) : 'Sample value';
     return `<div class="tile ${t.kind}" style="--st:${ST[t.status].color}" ${tip(rows)}>
-      <div class="t-name">${esc(t.name)}${t.phase ? `<span class="t-ph ${t.phase}">${PH[t.phase]}</span>` : ''}</div>${body}
+      <div class="t-name">${esc(t.name)}${t.phase ? `<span class="t-ph ${t.phase}">${PH[t.phase]}</span>` : ''}${t.sug ? '<span class="t-ph sug">Suggested</span>' : ''}</div>${body}
       ${t.spark ? `<div class="t-spark" data-spark="${t.id}"></div>` : ''}
       <div class="t-src" ${t.id ? `id="s-${t.id}"` : ''}>${src}</div></div>`;
   }
@@ -122,7 +122,7 @@
   const sheet = (title, body) => `<div class="sheet"><div class="tab-sheet-title">${title}</div>${body}</div>`;
 
   const measures = [];
-  D.sections.forEach(c => c.tiles.forEach(t => measures.push([esc(c.label), esc(t.name) + (t.phase ? ' (' + PH[t.phase] + ')' : ''), sw(t.status), KIND[t.kind], esc(t.src), esc(t.note)])));
+  D.sections.forEach(c => c.tiles.forEach(t => measures.push([esc(c.label), esc(t.name) + (t.phase ? ' (' + PH[t.phase] + ')' : '') + (t.sug ? ', Suggested' : ''), sw(t.status), KIND[t.kind], esc(t.src), esc(t.note)])));
   measures.push(['Trend', 'First 90 Days', sw('a'), KIND.sample, 'Glint surveys', '% favorable per bucket at Week 2, Day 30 and Day 90.']);
   measures.push(['Volume', 'New Hires by Region', sw('g'), KIND.sample, 'Workday', 'Region, country and work location are PRD filters.']);
   measures.push(['Volume', 'New Hires by Month', sw('g'), KIND.sample, 'Workday', '']);
@@ -138,7 +138,7 @@ ${sheet('Design Choices (v0.6)', table(['Choice', 'Why'], [
   ['No exit survey', 'Offboarding is outside what this program controls.'],
   ['First 90 Days trend', 'Shows whether sentiment tracks up or down across Week 1, Day 30 and Day 90, without assuming a dip.'],
   ['PEX measures start at offer accepted', 'Earlier steps (job requisition, offer letter) are outside the program.'],
-  ['PEX tiles match PEX leadership metrics', 'Volume, QA, CSAT and TET (cases resolved within SLA), so PEX and this dashboard agree. Confirmed with PEX workforce insights, Nov 26.'],
+  ['PEX tiles match PEX leadership metrics', 'Volume, QA, CSAT and TET (cases resolved within SLA), so PEX and this dashboard agree. Suggested by PEX workforce insights (Nov 26); needs approval.'],
   ['Data status shown as a colored bar on each tile', 'A bar plus a legend reads as data status, not performance.'],
   ['Everything filters by region and function', 'Same filters on every sheet.'],
   ['Start Cohort and Talent Type filters', 'New hires grouped by start month or quarter; executive vs emerging talent from job level 2.'],
@@ -157,6 +157,17 @@ ${sheet('Open Questions', table(['Item', 'Detail'], [
   ['Start Cohort', 'Default to month or quarter?'],
   ['Equipment', 'Power BI source, update cadence and backup owner.'],
 ], ['32%', '']))}
+${sheet('From the PEX Walkthrough (Nov 26)', table(['Item', 'Status', 'Detail'], [
+  ['Onboarding QA (critical and overall)', 'Confirmed', 'Already a PEX metric. In Helix.'],
+  ['Cases per new hire, case volume', 'Confirmed', 'Easy to get from ServiceNow case data in Helix.'],
+  ['Chat-to-case, CSAT, response rate', 'Confirmed', 'Already exist. In Helix.'],
+  ['ServiceNow and Workday', 'Confirmed', 'Both already integrate into Helix. ServiceNow holds cases and chats; Workday holds people data and dates.'],
+  ['Start Date Held by region', 'Confirmed, if the data exists', 'Likely Workday, so in Helix. Joins to the Employee 360 model for region and other cuts. Owner still to confirm.'],
+  ['PEX Operations data', 'Open', 'Helix doesn\'t usually hold operational data. A daily Workday refresh may be enough. Kwabena is checking.'],
+  ['Add TET (cases resolved within SLA)', 'Suggested, needs approval', 'A top PEX leadership metric. Shown on the Executive View and PEX Detail.'],
+  ['Use TET for Where Delays Happen', 'Suggested, needs approval', 'Only for steps PEX owns, starting with its part of background checks.'],
+  ['Self-service = AI deflection (Sidekick)', 'Suggested, needs approval', 'How often AI answers stop a case being opened. PEX is still defining it.'],
+], ['30%', '18%', '']))}
 ${sheet('Build Notes', table(['Sheet', 'Build'], [
   ['KPI tiles', 'One Text sheet per tile in a horizontal container per group. Status bar: a narrow bar sheet colored by ' + dim('Data Status') + '.'],
   ['Sparkline', 'Line sheet with axes and headers hidden, on the Overall Onboarding Score tile.'],
