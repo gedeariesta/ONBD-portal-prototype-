@@ -186,7 +186,7 @@ ${sheet('Decisions from the Dec 10 Review', table(['Decision', 'Detail'], [
 ${sheet('Open Questions', table(['Item', 'Owner', 'Detail'], [
   ['Overall Score and bucket definitions', 'Martina, with Janine', 'Which questions feed each, and how they are weighted. Proposed questions are on the Measures sheet.'],
   ['Productivity at Day 30', 'Kelly', 'The final survey asks about productivity only at Day 90 (NH90_06). Asking it at Day 30 too would show true growth.'],
-  ['Background check detail', 'Janine', 'Sharing what Workday shows recruiters and a First Advantage report (Donna, HR Tech Ops), to see what detail exists.'],
+  ['Background check design workshop', 'Janine', 'The future state gets its own workshop with the teams involved. The drill-down on PEX Overview stays greyed out until then. The HR Tech Ops weekly status is a manual Excel export, not in Helix.'],
   ['Sign-off for adopted PEX measures', 'Janine', 'Likely Pete.'],
   ['Who owns start dates', 'Kwabena', 'Probably not PEX. Likely Workday, so in Helix and joinable to the Employee 360 model.'],
   ['Right to work and payroll data', 'Kwabena', 'No source identified yet for the Day 3 and Day 5 checkpoints.'],

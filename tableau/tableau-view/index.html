@@ -133,6 +133,11 @@
   .vrow .panel + .panel { border-left: 1px solid #EBEBEB; padding-left: 12px; }
   .vrow > .tile { margin: 0; height: 84px; }
   #bgcStages, #opsFunnel, #opsNudges { margin-right: 18px; }
+  .fs-wrap { position: relative; }
+  .fs-dim { opacity: .3; filter: grayscale(1); pointer-events: none; }
+  .fs-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .fs-over div { background: #fff; border: 1px solid #c8c8c8; border-radius: 3px; padding: 10px 14px; text-align: center; font-size: 13px; color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.12); max-width: 260px; line-height: 1.35; }
+  .fs-over b { display: block; font-size: 14px; margin-bottom: 3px; }
   #arr { margin-right: 14px; }
   .futs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .fut { border: 1px dashed #CBCBCB; padding: 7px 9px; font-size: 11px; color: #898989; line-height: 1.35; }
@@ -277,7 +282,7 @@
       <div class="vrow" style="grid-template-columns:repeat(6,1fr)" id="pexTiles"></div>
       <div class="vrow" style="grid-template-columns:1.4fr 1fr .78fr;flex:1">
         <div class="panel"><div class="tab-sheet-title">Where Delays Happen</div><div class="cap">On-time rate for each checkpoint in the onboarding process tree, offer accepted to Day 30. Left bar = what data exists today. Dashed line = 90%.</div><div id="pexSteps"></div><div id="pexStepsLegend" style="margin-top:6px"></div></div>
-        <div class="panel"><div class="tab-sheet-title">Background Check: Where It Waits</div><div class="cap">Pending: Janine is sharing what Workday shows recruiters and a First Advantage report, to see what detail exists. Stages from the process tree. Sample values.</div><div id="bgcHead"></div><div class="sub-title" style="margin:6px 0 2px">Median Days in Each Stage</div><div id="bgcStages"></div><div id="bgcFlags" style="margin-top:4px"></div></div>
+        <div class="panel fs-wrap"><div class="fs-dim"><div class="tab-sheet-title">Background Check: Where It Waits</div><div class="cap">Stages from the process tree. Sample values.</div><div id="bgcHead"></div><div class="sub-title" style="margin:6px 0 2px">Median Days in Each Stage</div><div id="bgcStages"></div><div id="bgcFlags" style="margin-top:4px"></div></div><div class="fs-over"><div><b>Future state</b>To be shaped in a background check design workshop. Not part of the first Tableau build.</div></div></div>
         <div class="panel"><div class="tab-sheet-title">Self-Service</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSelf"></div><div class="tab-sheet-title" style="margin-top:8px">Satisfaction</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSat"></div></div>
       </div>
       <div class="vrow" style="grid-template-columns:1.1fr 1.4fr;height:218px">
