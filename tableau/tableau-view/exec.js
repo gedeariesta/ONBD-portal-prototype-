@@ -141,8 +141,8 @@
   }));
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab-tabs [data-tab="${b.dataset.goto}"]`).click()));
   window.ONBD_UI = { tileHtml, ST, ST_LONG, PH, ADOPTED };
-  /* PEX header on the Executive View opens the PEX Detail sheet, like a Tableau navigation action */
-  document.querySelectorAll('.kgrp .c-head').forEach(h => { if (h.textContent.trim().startsWith('PEX')) { h.style.cursor = 'pointer'; h.title = 'Open PEX Detail'; h.querySelector('small').textContent += '  |  open detail >'; h.addEventListener('click', () => document.querySelector('.tab-tabs [data-tab="pex"]').click()); } });
+  /* PEX header on the Executive View opens the PEX Overview sheet, like a Tableau navigation action */
+  document.querySelectorAll('.kgrp .c-head').forEach(h => { if (h.textContent.trim().startsWith('PEX')) { h.style.cursor = 'pointer'; h.title = 'Open PEX Overview'; h.querySelector('small').textContent += '  |  open detail >'; h.addEventListener('click', () => document.querySelector('.tab-tabs [data-tab="pex"]').click()); } });
 
   /* ---------------- Definitions tab ---------------- */
   const sw = k => `<span class="sw" style="background:${ST[k].color}"></span>${ST[k].label}`;
@@ -173,7 +173,7 @@ ${sheet('Status Key', table(['Mark', 'Meaning'], [
 ], ['16%', '']))}
 ${sheet('Measures', table(['Group', 'Measure', 'Data Status', 'Value Shown', 'Source and Questions', 'Notes'], measures, ['12%', '18%', '9%', '8%', '20%', '']))}
 ${sheet('Decisions from the Dec 10 Review', table(['Decision', 'Detail'], [
-  ['Executive View is the MVP', 'Align Martina on it first. PEX Detail goes forward too, as the second priority.'],
+  ['Executive View is the MVP', 'Align Martina on it first. PEX Overview goes forward too, as the second priority.'],
   ['PEX Operations moves to ServiceNow', 'Day-to-day PEX work belongs in a ServiceNow report beside the PEX portal. The sheet stays here as requirements for that build.'],
   ['No hiring manager page', 'Hiring managers won\'t use the dashboard. They get what they need through Sidekick. Their survey results stay on the Executive View.'],
   ['PEX recommendations adopted', 'TET, on time by step, and AI deflection are in. They can be removed later.'],
@@ -200,7 +200,7 @@ ${sheet('From the PEX Walkthrough (Nov 26)', table(['Item', 'Status', 'Detail'],
   ['QA, cases per new hire, chat-to-case, CSAT, response rate', 'Confirmed', 'Already PEX metrics, in Helix.'],
   ['ServiceNow and Workday', 'Confirmed', 'Both already flow into Helix. ServiceNow holds cases and chats; Workday holds people data and dates.'],
   ['Start Date Held by region', 'Confirmed, if the data exists', 'Likely Workday. Joins to the Employee 360 model for region and other cuts. Owner still to confirm.'],
-  ['TET (cases resolved within SLA)', 'Adopted Dec 10', 'A top PEX leadership metric. On the Executive View and PEX Detail.'],
+  ['TET (cases resolved within SLA)', 'Adopted Dec 10', 'A top PEX leadership metric. On the Executive View and PEX Overview.'],
   ['On time by step (Where Delays Happen)', 'Adopted Dec 10', 'Now built on the process tree\'s checkpoints, so it isn\'t limited to case data.'],
   ['Self-service = AI deflection (Sidekick)', 'Adopted Dec 10', 'PEX is still defining it.'],
 ], ['30%', '16%', '']))}
@@ -224,8 +224,8 @@ ${sheet('Build Notes', table(['Sheet', 'Build'], [
   ['Filters', 'Region, country, function, work location, talent type (job level 2) and remote / on-site, plus a Timeline parameter (month, quarter, year to date). Apply to all sheets. Interns and apprentices are out of MVP.'],
 ], ['22%', '']))}
 ${sheet('Other Views', table(['View', 'Where', 'Audience', 'Status'], [
-  ['PEX Detail', 'Tableau, this workbook', 'Onboarding leaders, PEX leads', 'Second priority, after the Executive View. Monthly.'],
-  ['PEX Operations', 'ServiceNow report (later)', 'PEX coordinators', 'Requirements only. Fits the PEX coordinator portal\'s caseload and work queues.'],
+  ['PEX Overview', 'Tableau, this workbook', 'Onboarding leaders, PEX leads', 'Second priority, after the Executive View. Monthly.'],
+  ['PEX Operations (Future State)', 'ServiceNow report (future state)', 'PEX coordinators', 'Requirements only. Fits the PEX coordinator portal\'s caseload and work queues.'],
   ['My New Hires', 'Removed', 'Hiring managers', 'Served through Sidekick instead.'],
 ], ['14%', '20%', '20%', '']))}
 <div style="height:14px"></div>`;

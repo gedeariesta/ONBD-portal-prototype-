@@ -433,7 +433,7 @@
   .f90-col .chart { flex: 1; min-height: 0; }
   .f90-col .cap { margin: 2px 0 0; line-height: 1.35; }
 
-  /* PEX Detail: Where Delays Happen as a bar-in-table */
+  /* PEX Overview: Where Delays Happen as a bar-in-table */
   .steps-t { width: 100%; border-collapse: collapse; font-size: 12px; }
   .steps-t th { font-weight: normal; color: #666; font-size: 11px; text-align: left; padding: 0 6px 3px; border-bottom: 1px solid #D4D4D4; }
   .steps-t td { padding: 0 6px; height: 33px; border-bottom: 1px solid #F0F0F0; color: #333; white-space: nowrap; }
@@ -470,8 +470,8 @@
 </header>
 <nav class="tab-tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="exec">Executive View</button>
-  <button role="tab" aria-selected="false" data-tab="pex">PEX Detail</button>
-  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (ServiceNow, later)</button>
+  <button role="tab" aria-selected="false" data-tab="pex">PEX Overview</button>
+  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (Future State)</button>
   <button role="tab" aria-selected="false" data-tab="defs">Definitions</button>
 </nav>
 
@@ -546,7 +546,7 @@
 
 <section id="pex" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding Dashboard | PEX Detail</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
+    <div class="hdr"><div><h1>Onboarding Dashboard | PEX Overview</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
       <div class="asof">Sources: ServiceNow, PEX QA and Workday, via Helix<br>Mostly Phase 1. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
     <div class="vbody">
@@ -567,7 +567,7 @@
 
 <section id="ops" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
+    <div class="hdr"><div><h1>Onboarding | PEX Operations (Future State)</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
       <div class="asof">Not part of the Tableau build (decided Dec 10)<br>Kept as requirements. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Coordinator</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Manager Co-located</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Week</div><select><option>Next 14 days</option></select></div></div>
     <div class="vbody">
@@ -2029,7 +2029,7 @@ window.ONBD = {
     { name: 'Hong Kong', region: 'APAC', lon: 114.2, lat: 22.3, w: 10 },
   ],
 
-  /* PEX Detail, Where Delays Happen: checkpoints from the onboarding process tree, offer accepted
+  /* PEX Overview, Where Delays Happen: checkpoints from the onboarding process tree, offer accepted
      to Day 30, in time order. on = % on time (sample, except the laptop actual). st = data status today. */
   steps: [
     { step: 'Employee profile created in Workday', owner: 'PEX', when: 'Within SLA, after offer', on: .95, st: 'a', src: 'Workday', note: 'Workday has the dates. Path into Helix to confirm.' },
@@ -2195,8 +2195,8 @@ window.ONBD = {
   }));
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab-tabs [data-tab="${b.dataset.goto}"]`).click()));
   window.ONBD_UI = { tileHtml, ST, ST_LONG, PH, ADOPTED };
-  /* PEX header on the Executive View opens the PEX Detail sheet, like a Tableau navigation action */
-  document.querySelectorAll('.kgrp .c-head').forEach(h => { if (h.textContent.trim().startsWith('PEX')) { h.style.cursor = 'pointer'; h.title = 'Open PEX Detail'; h.querySelector('small').textContent += '  |  open detail >'; h.addEventListener('click', () => document.querySelector('.tab-tabs [data-tab="pex"]').click()); } });
+  /* PEX header on the Executive View opens the PEX Overview sheet, like a Tableau navigation action */
+  document.querySelectorAll('.kgrp .c-head').forEach(h => { if (h.textContent.trim().startsWith('PEX')) { h.style.cursor = 'pointer'; h.title = 'Open PEX Overview'; h.querySelector('small').textContent += '  |  open detail >'; h.addEventListener('click', () => document.querySelector('.tab-tabs [data-tab="pex"]').click()); } });
 
   /* ---------------- Definitions tab ---------------- */
   const sw = k => `<span class="sw" style="background:${ST[k].color}"></span>${ST[k].label}`;
@@ -2227,7 +2227,7 @@ ${sheet('Status Key', table(['Mark', 'Meaning'], [
 ], ['16%', '']))}
 ${sheet('Measures', table(['Group', 'Measure', 'Data Status', 'Value Shown', 'Source and Questions', 'Notes'], measures, ['12%', '18%', '9%', '8%', '20%', '']))}
 ${sheet('Decisions from the Dec 10 Review', table(['Decision', 'Detail'], [
-  ['Executive View is the MVP', 'Align Martina on it first. PEX Detail goes forward too, as the second priority.'],
+  ['Executive View is the MVP', 'Align Martina on it first. PEX Overview goes forward too, as the second priority.'],
   ['PEX Operations moves to ServiceNow', 'Day-to-day PEX work belongs in a ServiceNow report beside the PEX portal. The sheet stays here as requirements for that build.'],
   ['No hiring manager page', 'Hiring managers won\'t use the dashboard. They get what they need through Sidekick. Their survey results stay on the Executive View.'],
   ['PEX recommendations adopted', 'TET, on time by step, and AI deflection are in. They can be removed later.'],
@@ -2254,7 +2254,7 @@ ${sheet('From the PEX Walkthrough (Nov 26)', table(['Item', 'Status', 'Detail'],
   ['QA, cases per new hire, chat-to-case, CSAT, response rate', 'Confirmed', 'Already PEX metrics, in Helix.'],
   ['ServiceNow and Workday', 'Confirmed', 'Both already flow into Helix. ServiceNow holds cases and chats; Workday holds people data and dates.'],
   ['Start Date Held by region', 'Confirmed, if the data exists', 'Likely Workday. Joins to the Employee 360 model for region and other cuts. Owner still to confirm.'],
-  ['TET (cases resolved within SLA)', 'Adopted Dec 10', 'A top PEX leadership metric. On the Executive View and PEX Detail.'],
+  ['TET (cases resolved within SLA)', 'Adopted Dec 10', 'A top PEX leadership metric. On the Executive View and PEX Overview.'],
   ['On time by step (Where Delays Happen)', 'Adopted Dec 10', 'Now built on the process tree\'s checkpoints, so it isn\'t limited to case data.'],
   ['Self-service = AI deflection (Sidekick)', 'Adopted Dec 10', 'PEX is still defining it.'],
 ], ['30%', '16%', '']))}
@@ -2278,8 +2278,8 @@ ${sheet('Build Notes', table(['Sheet', 'Build'], [
   ['Filters', 'Region, country, function, work location, talent type (job level 2) and remote / on-site, plus a Timeline parameter (month, quarter, year to date). Apply to all sheets. Interns and apprentices are out of MVP.'],
 ], ['22%', '']))}
 ${sheet('Other Views', table(['View', 'Where', 'Audience', 'Status'], [
-  ['PEX Detail', 'Tableau, this workbook', 'Onboarding leaders, PEX leads', 'Second priority, after the Executive View. Monthly.'],
-  ['PEX Operations', 'ServiceNow report (later)', 'PEX coordinators', 'Requirements only. Fits the PEX coordinator portal\'s caseload and work queues.'],
+  ['PEX Overview', 'Tableau, this workbook', 'Onboarding leaders, PEX leads', 'Second priority, after the Executive View. Monthly.'],
+  ['PEX Operations (Future State)', 'ServiceNow report (future state)', 'PEX coordinators', 'Requirements only. Fits the PEX coordinator portal\'s caseload and work queues.'],
   ['My New Hires', 'Removed', 'Hiring managers', 'Served through Sidekick instead.'],
 ], ['14%', '20%', '20%', '']))}
 <div style="height:14px"></div>`;
@@ -2287,8 +2287,8 @@ ${sheet('Other Views', table(['View', 'Where', 'Audience', 'Status'], [
 
 </script>
 <script>
-/* Extra sheets: PEX Detail (Tableau, second priority) and PEX Operations (future ServiceNow report).
-   All values are samples except the laptop actual. PEX Detail measures mostly exist in Helix (Phase 1).
+/* Extra sheets: PEX Overview (Tableau, second priority) and PEX Operations (future ServiceNow report).
+   All values are samples except the laptop actual. PEX Overview measures mostly exist in Helix (Phase 1).
    Where Delays Happen follows the onboarding process tree's checkpoints. Kit: ../design-package. */
 (function () {
   'use strict';
@@ -2300,7 +2300,7 @@ ${sheet('Other Views', table(['View', 'Where', 'Audience', 'Status'], [
   const tiles = (sel, list) => { $(sel).innerHTML = list.map(UI.tileHtml).join(''); };
   const pct = v => (v * 100).toFixed(v * 100 % 1 ? 1 : 0) + '%';
 
-  /* ======================= PEX Detail ======================= */
+  /* ======================= PEX Overview ======================= */
   tiles('#pexTiles', [
     T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', adopted: true }),
     T('Onboarding QA (Critical)', '94%', 'Goal 98%', 'g', 'Audited onboarding transactions with no critical error. Already a PEX metric.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),

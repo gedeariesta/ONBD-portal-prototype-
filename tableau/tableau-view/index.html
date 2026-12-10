@@ -157,7 +157,7 @@
   .f90-col .chart { flex: 1; min-height: 0; }
   .f90-col .cap { margin: 2px 0 0; line-height: 1.35; }
 
-  /* PEX Detail: Where Delays Happen as a bar-in-table */
+  /* PEX Overview: Where Delays Happen as a bar-in-table */
   .steps-t { width: 100%; border-collapse: collapse; font-size: 12px; }
   .steps-t th { font-weight: normal; color: #666; font-size: 11px; text-align: left; padding: 0 6px 3px; border-bottom: 1px solid #D4D4D4; }
   .steps-t td { padding: 0 6px; height: 33px; border-bottom: 1px solid #F0F0F0; color: #333; white-space: nowrap; }
@@ -194,8 +194,8 @@
 </header>
 <nav class="tab-tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="exec">Executive View</button>
-  <button role="tab" aria-selected="false" data-tab="pex">PEX Detail</button>
-  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (ServiceNow, later)</button>
+  <button role="tab" aria-selected="false" data-tab="pex">PEX Overview</button>
+  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (Future State)</button>
   <button role="tab" aria-selected="false" data-tab="defs">Definitions</button>
 </nav>
 
@@ -270,7 +270,7 @@
 
 <section id="pex" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding Dashboard | PEX Detail</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
+    <div class="hdr"><div><h1>Onboarding Dashboard | PEX Overview</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
       <div class="asof">Sources: ServiceNow, PEX QA and Workday, via Helix<br>Mostly Phase 1. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
     <div class="vbody">
@@ -291,7 +291,7 @@
 
 <section id="ops" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
+    <div class="hdr"><div><h1>Onboarding | PEX Operations (Future State)</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
       <div class="asof">Not part of the Tableau build (decided Dec 10)<br>Kept as requirements. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Coordinator</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Manager Co-located</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Week</div><select><option>Next 14 days</option></select></div></div>
     <div class="vbody">

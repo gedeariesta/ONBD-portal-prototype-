@@ -123,7 +123,7 @@ window.ONBD = {
     { name: 'Hong Kong', region: 'APAC', lon: 114.2, lat: 22.3, w: 10 },
   ],
 
-  /* PEX Detail, Where Delays Happen: checkpoints from the onboarding process tree, offer accepted
+  /* PEX Overview, Where Delays Happen: checkpoints from the onboarding process tree, offer accepted
      to Day 30, in time order. on = % on time (sample, except the laptop actual). st = data status today. */
   steps: [
     { step: 'Employee profile created in Workday', owner: 'PEX', when: 'Within SLA, after offer', on: .95, st: 'a', src: 'Workday', note: 'Workday has the dates. Path into Helix to confirm.' },

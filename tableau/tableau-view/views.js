@@ -1,5 +1,5 @@
-/* Extra sheets: PEX Detail (Tableau, second priority) and PEX Operations (future ServiceNow report).
-   All values are samples except the laptop actual. PEX Detail measures mostly exist in Helix (Phase 1).
+/* Extra sheets: PEX Overview (Tableau, second priority) and PEX Operations (future ServiceNow report).
+   All values are samples except the laptop actual. PEX Overview measures mostly exist in Helix (Phase 1).
    Where Delays Happen follows the onboarding process tree's checkpoints. Kit: ../design-package. */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   const tiles = (sel, list) => { $(sel).innerHTML = list.map(UI.tileHtml).join(''); };
   const pct = v => (v * 100).toFixed(v * 100 % 1 ? 1 : 0) + '%';
 
-  /* ======================= PEX Detail ======================= */
+  /* ======================= PEX Overview ======================= */
   tiles('#pexTiles', [
     T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', adopted: true }),
     T('Onboarding QA (Critical)', '94%', 'Goal 98%', 'g', 'Audited onboarding transactions with no critical error. Already a PEX metric.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),

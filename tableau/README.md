@@ -8,9 +8,9 @@ This is separate from the portal prototypes (`v1` to `v3`) at the repo root.
 
 | Path | What it is |
 |---|---|
-| `wireframe/index.html` | **v0.8 sketch** (updated after the Dec 10 review). Hand-drawn wireframe of the three pages (Executive View, PEX Detail, PEX Operations as a future ServiceNow report), with the survey buckets and question IDs from the final question set, the hiring manager survey, PEX measures, data points to capture, scoring, sources, and what's next. |
+| `wireframe/index.html` | **v0.8 sketch** (updated after the Dec 10 review). Hand-drawn wireframe of the three pages (Executive View, PEX Overview, PEX Operations as a future ServiceNow report), with the survey buckets and question IDs from the final question set, the hiring manager survey, PEX measures, data points to capture, scoring, sources, and what's next. |
 | `tableau-view/index.html` | **Onboarding Tableau View** mockup, v0.8. Executive View (the MVP): outcomes with trends, New Hire Success, hiring manager survey, PEX, First 90 Days with productivity, and new hires by region with the work arrangement mix. Fixed 1600×900. A Definitions tab has the status key, measures with question IDs, Dec 10 decisions, open questions with owners, and build notes. |
-| `tableau-view/views.js` | Two more sheets: **PEX Detail** (second Tableau page: headline, where delays happen by process tree checkpoint, background check drill-down) and **PEX Operations** (kept as requirements for a future ServiceNow report). Sample data. |
+| `tableau-view/views.js` | Two more sheets: **PEX Overview** (second Tableau page: headline, where delays happen by process tree checkpoint, background check drill-down) and **PEX Operations** (kept as requirements for a future ServiceNow report). Sample data. |
 | `tableau-view/data.js` | Every tile, value, source and readiness flag in one place. Each value is marked `real`, `sample` or `none`. Only the Equipment figures are real. |
 | `dist/` | One-file builds of each page for sending around. Rebuild with `node tableau/tools/build_standalone.js`. |
 | `tools/build_geo.py` | Regenerates `tableau-view/geo.js` (Natural Earth 110m, Web Mercator). |
