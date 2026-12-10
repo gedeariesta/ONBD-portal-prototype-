@@ -1539,14 +1539,14 @@ window.TAB_PALETTES = {
   function line(w, o) {
     const f = getFmt(o.format), xs = o.x, ser = o.series, h = o.height || 220;
     const L = 44, R = o.endLabels ? Math.max(...ser.map(s => tw(s.name, 11))) + 14 : 24, top = 10, B = 28;
-    const vals = ser.flatMap(s => s.values.filter(v => v != null));
+    const vals = ser.flatMap(s => s.values.filter(v => v != null)).concat(o.refLine != null ? [o.refLine] : []);
     const ticks = niceTicks(o.zero === false ? Math.min(...vals) : Math.min(0, ...vals), Math.max(...vals), Math.max(1, Math.min(4, Math.floor((h - top - B) / 30))));
     const y = lin(ticks[0], ticks[ticks.length - 1], h - B, top), x = lin(0, xs.length - 1, L + 6, w - R);
     let s = svgOpen(w, h) + yAxis(y, ticks, L, w - R + 4, f, o.axisTitle, (h - B + top) / 2);
     const every = Math.ceil(xs.length / Math.max(2, Math.floor((w - L - R) / 56)));
     xs.forEach((d, i) => { if (i % every === 0) s += `<text class="ax-tick" x="${x(i)}" y="${h - B + 16}" text-anchor="middle">${esc(d)}</text>`; });
     if (o.band) s += `<rect class="ref-band" x="${L}" y="${y(o.band[1])}" width="${w - R - L}" height="${y(o.band[0]) - y(o.band[1])}"/>`;
-    if (o.refLine != null) s += `<line class="ref" x1="${L}" x2="${w - R}" y1="${y(o.refLine)}" y2="${y(o.refLine)}"/><text class="ax-tick" x="${L + 4}" y="${y(o.refLine) - 4}">${esc(o.refLabel || f(o.refLine))}</text>`;
+    if (o.refLine != null) { const ry = y(o.refLine), ly = ry - 4 < top + 8 ? ry + 13 : ry - 4; s += `<line class="ref" x1="${L}" x2="${w - R}" y1="${ry}" y2="${ry}"/><text class="ax-tick" x="${L + 4}" y="${ly}">${esc(o.refLabel || f(o.refLine))}</text>`; }
     ser.forEach((sr, j) => {
       const c = sr.color || colorOf(o, j);
       const pts = sr.values.map((v, i) => v == null ? null : [x(i), y(v)]);

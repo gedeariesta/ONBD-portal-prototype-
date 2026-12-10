@@ -70,7 +70,7 @@
   .roi b { color: #555; font-weight: var(--tab-w-bold); }
 
   /* Middle row */
-  .mid { display: grid; grid-template-columns: 1fr 1.25fr; padding: 6px 12px 0; flex: 1; min-height: 0; }
+  .mid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: minmax(0, 1fr); padding: 6px 12px 0; flex: 1; min-height: 0; }
   .panel { padding: 4px 8px 0; min-width: 0; display: flex; flex-direction: column; }
   .panel + .panel { border-left: 1px solid #EBEBEB; }
   .panel .tab-sheet-title { font-size: 16px; }
@@ -83,11 +83,11 @@
   #map .faded { opacity: .2; }
   #map .rlbl text { font: 15px var(--tab-font-book); fill: #333; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3px; }
   #map .rlbl .n { font: 700 20px var(--tab-font-bold); }
-  .map-side { width: 150px; flex: none; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+  .map-side { width: 130px; flex: none; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
   .map-side .tot { font: 700 28px/1 var(--tab-font-semibold); color: #333; }
   .map-side .tot-l { font-size: 12px; color: #666; line-height: 1.35; margin-top: 2px; }
   .sub-title { font-size: 12px; color: #333; margin: 2px 0 0; }
-  #trend { height: 92px; flex: none; }
+  #trend { height: 84px; flex: none; }
   .nho-wrap { display: flex; gap: 10px; flex: 1; min-height: 0; }
   #nho { flex: 1; min-width: 0; }
   .nho-kpi { width: 150px; flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
@@ -123,8 +123,6 @@
   .fbar .tab-filter select { max-width: 100%; }
   .panel, .kgrp, .vrow > * { min-width: 0; }
   .ops-t td, .ops-t th { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-  .grid-t td.c { overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; padding: 0 3px; }
-  .todo-i span, .todo-i small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fut { overflow: hidden; }
   .defs .tab-xtab td { overflow-wrap: anywhere; }
 
@@ -134,7 +132,8 @@
   .vrow .panel { padding: 0 4px; border: 0; min-height: 0; overflow: hidden; }
   .vrow .panel + .panel { border-left: 1px solid #EBEBEB; padding-left: 12px; }
   .vrow > .tile { margin: 0; height: 84px; }
-  #pexSteps, #pexRegion, #opsFunnel, #opsNudges { margin-right: 18px; }
+  #bgcStages, #opsFunnel, #opsNudges { margin-right: 18px; }
+  #arr { margin-right: 14px; }
   .futs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .fut { border: 1px dashed #CBCBCB; padding: 7px 9px; font-size: 11px; color: #898989; line-height: 1.35; }
   .fut b { display: block; font-size: 12px; color: #555; font-weight: var(--tab-w-bold); margin-bottom: 2px; }
@@ -143,17 +142,36 @@
   .ops-t td, .ops-t th { padding: 4px 7px; font-size: 12px; white-space: nowrap; }
   .ops-t td.l, .ops-t th.l { text-align: left; }
   .ops-t tr.mark { cursor: pointer; }
-  .grid-t { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 12px; }
-  .grid-t th { font-weight: normal; color: #666; font-size: 11px; text-align: center; padding: 0 2px 2px; vertical-align: bottom; line-height: 1.2; }
-  .grid-t th.l, .grid-t td.l { text-align: left; color: #333; font-size: 12px; white-space: nowrap; padding-right: 8px; }
-  .grid-t td.c { height: 58px; text-align: center; font-size: 11px; border-radius: 2px; cursor: default; }
-  .c-done { background: #59A14F; color: #fff; } .c-prog { background: #A0CBE8; color: #1F3B57; } .c-not { background: #EBEBEB; color: #777; } .c-late { background: #E15759; color: #fff; } .c-na { background: #fff; color: #B4B4B4; border: 1px dashed #D4D4D4; }
-  .todo { display: flex; flex-direction: column; gap: 6px; }
-  .todo-i { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; background: var(--panel); padding: 7px 9px; border-left: 4px solid #A0CBE8; font-size: 12px; color: #333; }
-  .todo-i.late { border-left-color: #E15759; }
-  .todo-i small { color: #898989; font-size: 11px; grid-column: 1; }
-  .todo-i .due { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 11px; color: #666; text-align: right; }
-  .todo-i.late .due { color: #C0392B; }
+
+  /* v0.8: outcome tiles carry a trend */
+  .kgrp.out .tile { height: 100px; }
+  .tile.has-trend .t-row, .tile.has-trend .t-delta, .tile.has-trend .t-src { max-width: 55%; }
+  .t-trend { position: absolute; right: 9px; top: 25px; width: 41%; height: 62px; }
+  .t-trend .mt { font: 10px var(--tab-font-book); fill: #898989; }
+  .t-delta { font-size: 12px; color: #333; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* First 90 Days: buckets and productivity side by side */
+  .f90-wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 18px; flex: 1; min-height: 0; }
+  .bot2 { display: grid; grid-template-columns: 1fr 200px; gap: 16px; flex: none; }
+  .f90-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .f90-col .chart { flex: 1; min-height: 0; }
+  .f90-col .cap { margin: 2px 0 0; line-height: 1.35; }
+
+  /* PEX Detail: Where Delays Happen as a bar-in-table */
+  .steps-t { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .steps-t th { font-weight: normal; color: #666; font-size: 11px; text-align: left; padding: 0 6px 3px; border-bottom: 1px solid #D4D4D4; }
+  .steps-t td { padding: 0 6px; height: 33px; border-bottom: 1px solid #F0F0F0; color: #333; white-space: nowrap; }
+  .steps-t td.sb { width: 4px; padding: 0; }
+  .steps-t td.o { color: #666; }
+  .steps-t td.bc { width: 196px; }
+  .steps-t .bt { display: inline-block; position: relative; width: 140px; height: 14px; vertical-align: middle; background: #F5F5F5; }
+  .steps-t .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: #A0CBE8; }
+  .steps-t .bt b { position: absolute; left: 90%; top: -4px; bottom: -4px; border-left: 1.5px dashed #555; }
+  .steps-t td.bc span { display: inline-block; width: 42px; text-align: right; color: #777; }
+  .steps-t td.bc span.act { color: #333; }
+  .o-row b { font: var(--tab-w-bold) 15px var(--tab-font-semibold); color: #777; margin-right: 3px; }
+  .note-bar { border: 1px dashed #CBCBCB; padding: 5px 9px; font-size: 12px; color: #666; line-height: 1.4; flex: none; }
+  .note-bar b { color: #333; font-weight: var(--tab-w-bold); }
 </style>
 </head>
 <body class="tab-root">
@@ -177,8 +195,7 @@
 <nav class="tab-tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="exec">Executive View</button>
   <button role="tab" aria-selected="false" data-tab="pex">PEX Detail</button>
-  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations</button>
-  <button role="tab" aria-selected="false" data-tab="hm">My New Hires (HM)</button>
+  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (ServiceNow, later)</button>
   <button role="tab" aria-selected="false" data-tab="defs">Definitions</button>
 </nav>
 
@@ -194,7 +211,7 @@
 
     <div class="hdr">
       <div><h1>Onboarding Dashboard | Executive View</h1><div class="sub">Global Onboarding Reimagined | Monthly and Quarterly Refresh</div></div>
-      <div class="asof">Sources: Glint (via Helix), Workday, Power BI<br>Equipment actuals Jan-May 2026; all else sample</div>
+      <div class="asof">Sources: Glint and Workday via Helix, ServiceNow, HAM Power BI<br>Equipment actuals Jan-May 2026; all else sample</div>
     </div>
 
     <div class="fbar">
@@ -203,9 +220,8 @@
       <div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option><option>Engineering</option><option>Operations</option><option>Sales</option><option>G&amp;A</option></select></div>
       <div class="tab-filter"><div class="f-title">Work Location</div><select><option>(All)</option></select></div>
       <div class="tab-filter"><div class="f-title">Talent Type</div><select id="fPersona"><option value="All">(All)</option><option>Executive</option><option>Emerging talent</option><option>Professional</option></select></div>
-      <div class="tab-filter"><div class="f-title">Start Cohort</div><select><option>(All)</option><option>2026-Q3</option><option>2026-09</option><option>2026-08</option></select></div>
-      <div class="tab-filter"><div class="f-title">Period</div><select><option>Jan-Sep 2026</option><option>Last 3 months</option><option>Last quarter</option></select></div>
-      <div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option><option>Remote</option><option>On-Site</option><option>Hybrid</option></select></div>
+      <div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option><option>On-Site</option><option>Hybrid</option><option>Remote</option></select></div>
+      <div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div>
       <div id="statusLegend"></div>
     </div>
 
@@ -214,27 +230,39 @@
     <div class="mid">
       <div class="panel">
         <div class="tab-sheet-title">First 90 Days</div>
-        <div class="cap">% favorable at each survey wave. Sample data.</div>
-        <div id="f90Legend" style="margin:0 0 4px"></div>
-        <div id="f90" style="flex:1;min-height:0"></div>
-        <div style="border:1px dashed #CBCBCB;padding:6px 9px;margin:6px 0 4px;font-size:11px;color:#898989"><b style="color:#555">NHO Attendance (future):</b> live vs virtual, once attendance is recorded.</div>
+        <div class="f90-wrap">
+          <div class="f90-col">
+            <div class="sub-title">Survey Buckets, % Favorable</div>
+            <div id="f90Legend" style="margin:2px 0"></div>
+            <div class="chart" id="f90"></div>
+            <div class="cap">Week 1, Day 30 and Day 90 surveys. Each wave asks its own questions. Sample data.</div>
+          </div>
+          <div class="f90-col">
+            <div class="sub-title">Productivity, Week 1 to Day 90</div>
+            <div id="prodLegend" style="margin:2px 0"></div>
+            <div class="chart" id="prod"></div>
+            <div class="cap">Set up (NHW1_03), knows what success looks like (NH30_05), then feels productive (NH90_06). Only Day 90 asks about productivity directly.</div>
+          </div>
+        </div>
+        <div style="border:1px dashed #CBCBCB;padding:3px 9px;margin:6px 0 4px;font-size:11px;color:#898989;flex:none"><b style="color:#555">NHO Attendance (future):</b> live vs virtual, once attendance is recorded.</div>
       </div>
       <div class="panel">
         <div class="tab-sheet-title">New Hires by Region</div>
-        <div class="cap">Sample data.</div>
+        <div id="regionLegend" style="margin:1px 0 2px"></div>
         <div class="map-wrap">
           <div id="map"></div>
           <div class="map-side">
-            <div><div class="tot" id="hiresTot">1,685</div><div class="tot-l">New hires, Jan-Sep 2026<br>Sample</div></div>
-            <div id="regionLegend"></div>
+            <div><div class="tot" id="hiresTot">1,685</div><div class="tot-l">New hires, Jan-Sep 2026 (sample)</div></div>
           </div>
         </div>
-        <div class="sub-title">New Hires by Month, 2026</div>
-        <div id="trend"></div>
+        <div class="bot2">
+          <div><div class="sub-title">New Hires by Month, 2026</div><div id="trend"></div></div>
+          <div><div class="sub-title">Work Arrangement</div><div id="arr"></div></div>
+        </div>
       </div>
     </div>
 
-    <div class="foot">Mock-up for discussion (v0.7). Phase 1 = possible by March; Later = needs data not captured yet. Suggested = recommended by PEX workforce insights, needs approval. Only the Equipment figures are actual (HAM Pro Report, Jan-May 2026). Values in gray are samples. PEX goals are PEX's own standard goals. Targets marked TBC are open.</div>
+    <div class="foot">Mock-up for discussion (v0.8, after the Dec 10 review). Phase 1 = possible by March; TBC = path into Helix unclear. Adopted = recommended by PEX, sign-off to confirm. Survey question IDs are from the final question set (hover a tile). Only the Equipment figures are actual (HAM Pro Report, Jan-May 2026); values in gray are samples. PEX goals are PEX's own. Targets marked TBC are open.</div>
   </div>
   </div></div>
 </section>
@@ -244,27 +272,27 @@
   <div class="stage"><div class="stage-inner"><div class="dash">
     <div class="hdr"><div><h1>Onboarding Dashboard | PEX Detail</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
       <div class="asof">Sources: ServiceNow, PEX QA and Workday, via Helix<br>Mostly Phase 1. All values are samples</div></div>
-    <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Cohort</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Period</div><select><option>Jan-Sep 2026</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
+    <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
     <div class="vbody">
       <div class="vrow" style="grid-template-columns:repeat(6,1fr)" id="pexTiles"></div>
-      <div class="vrow" style="grid-template-columns:1.3fr 1fr 1fr">
-        <div class="panel"><div class="tab-sheet-title">Where Delays Happen <span class="t-ph sug" style="float:none;vertical-align:3px">Suggested</span></div><div class="cap">% of cases resolved within SLA (TET), for the steps PEX owns. Goal line at 90%. Needs approval.</div><div id="pexSteps"></div><div class="sub-title" style="margin-top:6px">Start Date Held by Region (owner TBC)</div><div id="pexRegion"></div></div>
-        <div class="panel"><div class="tab-sheet-title">Self-Service</div><div class="cap">Is the portal doing the work?</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSelf"></div></div>
-        <div class="panel"><div class="tab-sheet-title">Satisfaction</div><div class="cap">Onboarding case surveys</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSat"></div></div>
+      <div class="vrow" style="grid-template-columns:1.4fr 1fr .78fr;flex:1">
+        <div class="panel"><div class="tab-sheet-title">Where Delays Happen</div><div class="cap">On-time rate for each checkpoint in the onboarding process tree, offer accepted to Day 30. Left bar = what data exists today. Dashed line = 90%.</div><div id="pexSteps"></div><div id="pexStepsLegend" style="margin-top:6px"></div></div>
+        <div class="panel"><div class="tab-sheet-title">Background Check: Where It Waits</div><div class="cap">Pending: Janine is sharing what Workday shows recruiters and a First Advantage report, to see what detail exists. Stages from the process tree. Sample values.</div><div id="bgcHead"></div><div class="sub-title" style="margin:6px 0 2px">Median Days in Each Stage</div><div id="bgcStages"></div><div id="bgcFlags" style="margin-top:4px"></div></div>
+        <div class="panel"><div class="tab-sheet-title">Self-Service</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSelf"></div><div class="tab-sheet-title" style="margin-top:8px">Satisfaction</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSat"></div></div>
       </div>
-      <div class="vrow" style="grid-template-columns:1.1fr 1.4fr;flex:1">
+      <div class="vrow" style="grid-template-columns:1.1fr 1.4fr;height:218px">
         <div class="panel"><div class="tab-sheet-title">Workload: Onboarding Cases</div><div id="pexLoadLegend"></div><div id="pexLoad"></div></div>
         <div class="panel"><div class="tab-sheet-title">Future Measures</div><div class="cap">Once the new support model and portal are live.</div><div class="futs" id="pexFuture"></div></div>
       </div>
     </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample values. PEX goals are PEX's own standard goals. Who owns start dates is still open (likely not PEX). AI deflection is still being defined. Suggested = recommended by PEX workforce insights, needs approval.</div>
+    <div class="foot">Mock-up for discussion (v0.8). Second priority after the Executive View. Sample values, except the laptop actual. PEX goals are PEX's own. Who owns start dates is still open (likely not PEX). Adopted = recommended by PEX, sign-off to confirm. Checkpoints from the onboarding process tree (draft v0.9.4).</div>
   </div></div></div>
 </section>
 
 <section id="ops" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Daily view for PEX coordinators: who needs action today</div></div>
-      <div class="asof">Refreshed daily from ServiceNow and Workday<br>Phase: Later. All values are samples</div></div>
+    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
+      <div class="asof">Not part of the Tableau build (decided Dec 10)<br>Kept as requirements. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Coordinator</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Manager Co-located</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Week</div><select><option>Next 14 days</option></select></div></div>
     <div class="vbody">
       <div class="vrow" style="grid-template-columns:repeat(5,1fr)" id="opsTiles"></div>
@@ -278,26 +306,7 @@
         <div class="panel"><div class="tab-sheet-title">Open Escalations (Day 1 to 90)</div><div class="cap">New joiners flagged for follow-up</div><div id="opsEsc"></div></div>
       </div>
     </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample data with made-up IDs. Needs the future ServiceNow PEX setup, so it replaces today's weekly Excel tracking.</div>
-  </div></div></div>
-</section>
-
-<section id="hm" hidden>
-  <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | My New Hires</h1><div class="sub">Hiring manager view: is my new hire ready, and what do I still need to do?</div></div>
-      <div class="asof">Refreshed daily | Shows only the viewer's own hires<br>Phase: Later (needs the new portal). All values are samples</div></div>
-    <div class="fbar"><div class="tab-filter"><div class="f-title">My Hires</div><select><option>(All 4)</option></select></div><div class="tab-filter"><div class="f-title">Start Date</div><select><option>Next 60 days</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-text-obj" style="margin-left:auto;padding:0 0 4px;color:#898989">Sample manager with 4 upcoming hires</div></div>
-    <div class="vbody">
-      <div class="vrow" style="grid-template-columns:repeat(5,1fr)" id="hmTiles"></div>
-      <div class="vrow" style="grid-template-columns:1.75fr 1fr;flex:1;min-height:0">
-        <div class="panel"><div class="tab-sheet-title">Progress by New Hire</div><div class="cap">Each step's status. Hover a cell for the detail and who owns it.</div><div id="hmGrid"></div><div id="hmGridLegend" style="margin-top:6px"></div></div>
-        <div class="panel"><div class="tab-sheet-title">My To-Do</div><div class="cap">Tasks that are mine, soonest first</div><div id="hmTodo"></div></div>
-      </div>
-      <div class="vrow" style="grid-template-columns:1fr;height:200px">
-        <div class="panel" style="margin-right:20px"><div class="tab-sheet-title">Countdown to Day 1</div><div class="cap">Each bar runs from offer accepted to start date. Red line is today.</div><div id="hmGanttLegend"></div><div id="hmGantt"></div></div>
-      </div>
-    </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample hires shown by role, not name. Each manager sees only their own hires. Needs task data from the new onboarding portal.</div>
+    <div class="foot">Mock-up for discussion (v0.8). Kept as requirements for a ServiceNow report beside the PEX coordinator portal (caseload and work queues). Separate from the tracker PEX uses for day-to-day delivery today. Sample data with made-up IDs.</div>
   </div></div></div>
 </section>
 

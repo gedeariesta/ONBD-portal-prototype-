@@ -8,9 +8,9 @@ This is separate from the portal prototypes (`v1` to `v3`) at the repo root.
 
 | Path | What it is |
 |---|---|
-| `wireframe/index.html` | **Executive View v0.7 sketch.** Low-fidelity, hand-drawn style wireframe, ordered outcomes, new hire, then managers and PEX, with open discussion questions: survey bucket scores for new hires and hiring managers, the question map built on Viva Glint's standard onboarding items, the PEX Success bucket built from PEX's own SLAs (with a PEX detail sheet), scoring rules, and the integration backlog. |
-| `tableau-view/index.html` | **Onboarding Tableau View** mockup: the Executive View, updated to the v0.6 layout (outcomes, New Hire Success, then managers and PEX; First 90 Days trend). Fixed 1600×900. A second tab has the build notes: where it departs from the prompt and why, numbers to confirm, the field spec, the Tableau recipe, and the two views not drawn yet. |
-| `tableau-view/views.js` | Three more sheets in the same workbook: **PEX Detail** (drill-down from the PEX header), **PEX Operations** (daily, for coordinators) and **My New Hires** (hiring managers). Sample data. |
+| `wireframe/index.html` | **v0.8 sketch** (updated after the Dec 10 review). Hand-drawn wireframe of the three pages (Executive View, PEX Detail, PEX Operations as a future ServiceNow report), with the survey buckets and question IDs from the final question set, the hiring manager survey, PEX measures, data points to capture, scoring, sources, and what's next. |
+| `tableau-view/index.html` | **Onboarding Tableau View** mockup, v0.8. Executive View (the MVP): outcomes with trends, New Hire Success, hiring manager survey, PEX, First 90 Days with productivity, and new hires by region with the work arrangement mix. Fixed 1600×900. A Definitions tab has the status key, measures with question IDs, Dec 10 decisions, open questions with owners, and build notes. |
+| `tableau-view/views.js` | Two more sheets: **PEX Detail** (second Tableau page: headline, where delays happen by process tree checkpoint, background check drill-down) and **PEX Operations** (kept as requirements for a future ServiceNow report). Sample data. |
 | `tableau-view/data.js` | Every tile, value, source and readiness flag in one place. Each value is marked `real`, `sample` or `none`. Only the Equipment figures are real. |
 | `dist/` | One-file builds of each page for sending around. Rebuild with `node tableau/tools/build_standalone.js`. |
 | `tools/build_geo.py` | Regenerates `tableau-view/geo.js` (Natural Earth 110m, Web Mercator). |

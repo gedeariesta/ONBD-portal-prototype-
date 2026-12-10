@@ -346,7 +346,7 @@
   .roi b { color: #555; font-weight: var(--tab-w-bold); }
 
   /* Middle row */
-  .mid { display: grid; grid-template-columns: 1fr 1.25fr; padding: 6px 12px 0; flex: 1; min-height: 0; }
+  .mid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: minmax(0, 1fr); padding: 6px 12px 0; flex: 1; min-height: 0; }
   .panel { padding: 4px 8px 0; min-width: 0; display: flex; flex-direction: column; }
   .panel + .panel { border-left: 1px solid #EBEBEB; }
   .panel .tab-sheet-title { font-size: 16px; }
@@ -359,11 +359,11 @@
   #map .faded { opacity: .2; }
   #map .rlbl text { font: 15px var(--tab-font-book); fill: #333; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3px; }
   #map .rlbl .n { font: 700 20px var(--tab-font-bold); }
-  .map-side { width: 150px; flex: none; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+  .map-side { width: 130px; flex: none; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
   .map-side .tot { font: 700 28px/1 var(--tab-font-semibold); color: #333; }
   .map-side .tot-l { font-size: 12px; color: #666; line-height: 1.35; margin-top: 2px; }
   .sub-title { font-size: 12px; color: #333; margin: 2px 0 0; }
-  #trend { height: 92px; flex: none; }
+  #trend { height: 84px; flex: none; }
   .nho-wrap { display: flex; gap: 10px; flex: 1; min-height: 0; }
   #nho { flex: 1; min-width: 0; }
   .nho-kpi { width: 150px; flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
@@ -399,8 +399,6 @@
   .fbar .tab-filter select { max-width: 100%; }
   .panel, .kgrp, .vrow > * { min-width: 0; }
   .ops-t td, .ops-t th { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
-  .grid-t td.c { overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; padding: 0 3px; }
-  .todo-i span, .todo-i small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fut { overflow: hidden; }
   .defs .tab-xtab td { overflow-wrap: anywhere; }
 
@@ -410,7 +408,8 @@
   .vrow .panel { padding: 0 4px; border: 0; min-height: 0; overflow: hidden; }
   .vrow .panel + .panel { border-left: 1px solid #EBEBEB; padding-left: 12px; }
   .vrow > .tile { margin: 0; height: 84px; }
-  #pexSteps, #pexRegion, #opsFunnel, #opsNudges { margin-right: 18px; }
+  #bgcStages, #opsFunnel, #opsNudges { margin-right: 18px; }
+  #arr { margin-right: 14px; }
   .futs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .fut { border: 1px dashed #CBCBCB; padding: 7px 9px; font-size: 11px; color: #898989; line-height: 1.35; }
   .fut b { display: block; font-size: 12px; color: #555; font-weight: var(--tab-w-bold); margin-bottom: 2px; }
@@ -419,17 +418,36 @@
   .ops-t td, .ops-t th { padding: 4px 7px; font-size: 12px; white-space: nowrap; }
   .ops-t td.l, .ops-t th.l { text-align: left; }
   .ops-t tr.mark { cursor: pointer; }
-  .grid-t { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 12px; }
-  .grid-t th { font-weight: normal; color: #666; font-size: 11px; text-align: center; padding: 0 2px 2px; vertical-align: bottom; line-height: 1.2; }
-  .grid-t th.l, .grid-t td.l { text-align: left; color: #333; font-size: 12px; white-space: nowrap; padding-right: 8px; }
-  .grid-t td.c { height: 58px; text-align: center; font-size: 11px; border-radius: 2px; cursor: default; }
-  .c-done { background: #59A14F; color: #fff; } .c-prog { background: #A0CBE8; color: #1F3B57; } .c-not { background: #EBEBEB; color: #777; } .c-late { background: #E15759; color: #fff; } .c-na { background: #fff; color: #B4B4B4; border: 1px dashed #D4D4D4; }
-  .todo { display: flex; flex-direction: column; gap: 6px; }
-  .todo-i { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; background: var(--panel); padding: 7px 9px; border-left: 4px solid #A0CBE8; font-size: 12px; color: #333; }
-  .todo-i.late { border-left-color: #E15759; }
-  .todo-i small { color: #898989; font-size: 11px; grid-column: 1; }
-  .todo-i .due { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 11px; color: #666; text-align: right; }
-  .todo-i.late .due { color: #C0392B; }
+
+  /* v0.8: outcome tiles carry a trend */
+  .kgrp.out .tile { height: 100px; }
+  .tile.has-trend .t-row, .tile.has-trend .t-delta, .tile.has-trend .t-src { max-width: 55%; }
+  .t-trend { position: absolute; right: 9px; top: 25px; width: 41%; height: 62px; }
+  .t-trend .mt { font: 10px var(--tab-font-book); fill: #898989; }
+  .t-delta { font-size: 12px; color: #333; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* First 90 Days: buckets and productivity side by side */
+  .f90-wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 18px; flex: 1; min-height: 0; }
+  .bot2 { display: grid; grid-template-columns: 1fr 200px; gap: 16px; flex: none; }
+  .f90-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .f90-col .chart { flex: 1; min-height: 0; }
+  .f90-col .cap { margin: 2px 0 0; line-height: 1.35; }
+
+  /* PEX Detail: Where Delays Happen as a bar-in-table */
+  .steps-t { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .steps-t th { font-weight: normal; color: #666; font-size: 11px; text-align: left; padding: 0 6px 3px; border-bottom: 1px solid #D4D4D4; }
+  .steps-t td { padding: 0 6px; height: 33px; border-bottom: 1px solid #F0F0F0; color: #333; white-space: nowrap; }
+  .steps-t td.sb { width: 4px; padding: 0; }
+  .steps-t td.o { color: #666; }
+  .steps-t td.bc { width: 196px; }
+  .steps-t .bt { display: inline-block; position: relative; width: 140px; height: 14px; vertical-align: middle; background: #F5F5F5; }
+  .steps-t .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: #A0CBE8; }
+  .steps-t .bt b { position: absolute; left: 90%; top: -4px; bottom: -4px; border-left: 1.5px dashed #555; }
+  .steps-t td.bc span { display: inline-block; width: 42px; text-align: right; color: #777; }
+  .steps-t td.bc span.act { color: #333; }
+  .o-row b { font: var(--tab-w-bold) 15px var(--tab-font-semibold); color: #777; margin-right: 3px; }
+  .note-bar { border: 1px dashed #CBCBCB; padding: 5px 9px; font-size: 12px; color: #666; line-height: 1.4; flex: none; }
+  .note-bar b { color: #333; font-weight: var(--tab-w-bold); }
 </style>
 </head>
 <body class="tab-root">
@@ -453,8 +471,7 @@
 <nav class="tab-tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="exec">Executive View</button>
   <button role="tab" aria-selected="false" data-tab="pex">PEX Detail</button>
-  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations</button>
-  <button role="tab" aria-selected="false" data-tab="hm">My New Hires (HM)</button>
+  <button role="tab" aria-selected="false" data-tab="ops">PEX Operations (ServiceNow, later)</button>
   <button role="tab" aria-selected="false" data-tab="defs">Definitions</button>
 </nav>
 
@@ -470,7 +487,7 @@
 
     <div class="hdr">
       <div><h1>Onboarding Dashboard | Executive View</h1><div class="sub">Global Onboarding Reimagined | Monthly and Quarterly Refresh</div></div>
-      <div class="asof">Sources: Glint (via Helix), Workday, Power BI<br>Equipment actuals Jan-May 2026; all else sample</div>
+      <div class="asof">Sources: Glint and Workday via Helix, ServiceNow, HAM Power BI<br>Equipment actuals Jan-May 2026; all else sample</div>
     </div>
 
     <div class="fbar">
@@ -479,9 +496,8 @@
       <div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option><option>Engineering</option><option>Operations</option><option>Sales</option><option>G&amp;A</option></select></div>
       <div class="tab-filter"><div class="f-title">Work Location</div><select><option>(All)</option></select></div>
       <div class="tab-filter"><div class="f-title">Talent Type</div><select id="fPersona"><option value="All">(All)</option><option>Executive</option><option>Emerging talent</option><option>Professional</option></select></div>
-      <div class="tab-filter"><div class="f-title">Start Cohort</div><select><option>(All)</option><option>2026-Q3</option><option>2026-09</option><option>2026-08</option></select></div>
-      <div class="tab-filter"><div class="f-title">Period</div><select><option>Jan-Sep 2026</option><option>Last 3 months</option><option>Last quarter</option></select></div>
-      <div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option><option>Remote</option><option>On-Site</option><option>Hybrid</option></select></div>
+      <div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option><option>On-Site</option><option>Hybrid</option><option>Remote</option></select></div>
+      <div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div>
       <div id="statusLegend"></div>
     </div>
 
@@ -490,27 +506,39 @@
     <div class="mid">
       <div class="panel">
         <div class="tab-sheet-title">First 90 Days</div>
-        <div class="cap">% favorable at each survey wave. Sample data.</div>
-        <div id="f90Legend" style="margin:0 0 4px"></div>
-        <div id="f90" style="flex:1;min-height:0"></div>
-        <div style="border:1px dashed #CBCBCB;padding:6px 9px;margin:6px 0 4px;font-size:11px;color:#898989"><b style="color:#555">NHO Attendance (future):</b> live vs virtual, once attendance is recorded.</div>
+        <div class="f90-wrap">
+          <div class="f90-col">
+            <div class="sub-title">Survey Buckets, % Favorable</div>
+            <div id="f90Legend" style="margin:2px 0"></div>
+            <div class="chart" id="f90"></div>
+            <div class="cap">Week 1, Day 30 and Day 90 surveys. Each wave asks its own questions. Sample data.</div>
+          </div>
+          <div class="f90-col">
+            <div class="sub-title">Productivity, Week 1 to Day 90</div>
+            <div id="prodLegend" style="margin:2px 0"></div>
+            <div class="chart" id="prod"></div>
+            <div class="cap">Set up (NHW1_03), knows what success looks like (NH30_05), then feels productive (NH90_06). Only Day 90 asks about productivity directly.</div>
+          </div>
+        </div>
+        <div style="border:1px dashed #CBCBCB;padding:3px 9px;margin:6px 0 4px;font-size:11px;color:#898989;flex:none"><b style="color:#555">NHO Attendance (future):</b> live vs virtual, once attendance is recorded.</div>
       </div>
       <div class="panel">
         <div class="tab-sheet-title">New Hires by Region</div>
-        <div class="cap">Sample data.</div>
+        <div id="regionLegend" style="margin:1px 0 2px"></div>
         <div class="map-wrap">
           <div id="map"></div>
           <div class="map-side">
-            <div><div class="tot" id="hiresTot">1,685</div><div class="tot-l">New hires, Jan-Sep 2026<br>Sample</div></div>
-            <div id="regionLegend"></div>
+            <div><div class="tot" id="hiresTot">1,685</div><div class="tot-l">New hires, Jan-Sep 2026 (sample)</div></div>
           </div>
         </div>
-        <div class="sub-title">New Hires by Month, 2026</div>
-        <div id="trend"></div>
+        <div class="bot2">
+          <div><div class="sub-title">New Hires by Month, 2026</div><div id="trend"></div></div>
+          <div><div class="sub-title">Work Arrangement</div><div id="arr"></div></div>
+        </div>
       </div>
     </div>
 
-    <div class="foot">Mock-up for discussion (v0.7). Phase 1 = possible by March; Later = needs data not captured yet. Suggested = recommended by PEX workforce insights, needs approval. Only the Equipment figures are actual (HAM Pro Report, Jan-May 2026). Values in gray are samples. PEX goals are PEX's own standard goals. Targets marked TBC are open.</div>
+    <div class="foot">Mock-up for discussion (v0.8, after the Dec 10 review). Phase 1 = possible by March; TBC = path into Helix unclear. Adopted = recommended by PEX, sign-off to confirm. Survey question IDs are from the final question set (hover a tile). Only the Equipment figures are actual (HAM Pro Report, Jan-May 2026); values in gray are samples. PEX goals are PEX's own. Targets marked TBC are open.</div>
   </div>
   </div></div>
 </section>
@@ -520,27 +548,27 @@
   <div class="stage"><div class="stage-inner"><div class="dash">
     <div class="hdr"><div><h1>Onboarding Dashboard | PEX Detail</h1><div class="sub">From offer accepted to start date | opened from the PEX header on the Executive View</div></div>
       <div class="asof">Sources: ServiceNow, PEX QA and Workday, via Helix<br>Mostly Phase 1. All values are samples</div></div>
-    <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Cohort</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Period</div><select><option>Jan-Sep 2026</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
+    <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Function</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Remote / On-Site</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Timeline</div><select><option>Month</option><option>Quarter</option><option>Year to date</option></select></div><button class="tab-nav-btn" style="margin-left:auto" data-goto="exec">&lt; Back to Executive View</button></div>
     <div class="vbody">
       <div class="vrow" style="grid-template-columns:repeat(6,1fr)" id="pexTiles"></div>
-      <div class="vrow" style="grid-template-columns:1.3fr 1fr 1fr">
-        <div class="panel"><div class="tab-sheet-title">Where Delays Happen <span class="t-ph sug" style="float:none;vertical-align:3px">Suggested</span></div><div class="cap">% of cases resolved within SLA (TET), for the steps PEX owns. Goal line at 90%. Needs approval.</div><div id="pexSteps"></div><div class="sub-title" style="margin-top:6px">Start Date Held by Region (owner TBC)</div><div id="pexRegion"></div></div>
-        <div class="panel"><div class="tab-sheet-title">Self-Service</div><div class="cap">Is the portal doing the work?</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSelf"></div></div>
-        <div class="panel"><div class="tab-sheet-title">Satisfaction</div><div class="cap">Onboarding case surveys</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSat"></div></div>
+      <div class="vrow" style="grid-template-columns:1.4fr 1fr .78fr;flex:1">
+        <div class="panel"><div class="tab-sheet-title">Where Delays Happen</div><div class="cap">On-time rate for each checkpoint in the onboarding process tree, offer accepted to Day 30. Left bar = what data exists today. Dashed line = 90%.</div><div id="pexSteps"></div><div id="pexStepsLegend" style="margin-top:6px"></div></div>
+        <div class="panel"><div class="tab-sheet-title">Background Check: Where It Waits</div><div class="cap">Pending: Janine is sharing what Workday shows recruiters and a First Advantage report, to see what detail exists. Stages from the process tree. Sample values.</div><div id="bgcHead"></div><div class="sub-title" style="margin:6px 0 2px">Median Days in Each Stage</div><div id="bgcStages"></div><div id="bgcFlags" style="margin-top:4px"></div></div>
+        <div class="panel"><div class="tab-sheet-title">Self-Service</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSelf"></div><div class="tab-sheet-title" style="margin-top:8px">Satisfaction</div><div class="ktiles" style="grid-template-columns:1fr" id="pexSat"></div></div>
       </div>
-      <div class="vrow" style="grid-template-columns:1.1fr 1.4fr;flex:1">
+      <div class="vrow" style="grid-template-columns:1.1fr 1.4fr;height:218px">
         <div class="panel"><div class="tab-sheet-title">Workload: Onboarding Cases</div><div id="pexLoadLegend"></div><div id="pexLoad"></div></div>
         <div class="panel"><div class="tab-sheet-title">Future Measures</div><div class="cap">Once the new support model and portal are live.</div><div class="futs" id="pexFuture"></div></div>
       </div>
     </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample values. PEX goals are PEX's own standard goals. Who owns start dates is still open (likely not PEX). AI deflection is still being defined. Suggested = recommended by PEX workforce insights, needs approval.</div>
+    <div class="foot">Mock-up for discussion (v0.8). Second priority after the Executive View. Sample values, except the laptop actual. PEX goals are PEX's own. Who owns start dates is still open (likely not PEX). Adopted = recommended by PEX, sign-off to confirm. Checkpoints from the onboarding process tree (draft v0.9.4).</div>
   </div></div></div>
 </section>
 
 <section id="ops" hidden>
   <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Daily view for PEX coordinators: who needs action today</div></div>
-      <div class="asof">Refreshed daily from ServiceNow and Workday<br>Phase: Later. All values are samples</div></div>
+    <div class="hdr"><div><h1>Onboarding | PEX Operations</h1><div class="sub">Future ServiceNow report for PEX coordinators: who needs action today</div></div>
+      <div class="asof">Not part of the Tableau build (decided Dec 10)<br>Kept as requirements. All values are samples</div></div>
     <div class="fbar"><div class="tab-filter"><div class="f-title">Region</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Country</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Talent Type</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Coordinator</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Manager Co-located</div><select><option>(All)</option></select></div><div class="tab-filter"><div class="f-title">Start Week</div><select><option>Next 14 days</option></select></div></div>
     <div class="vbody">
       <div class="vrow" style="grid-template-columns:repeat(5,1fr)" id="opsTiles"></div>
@@ -554,26 +582,7 @@
         <div class="panel"><div class="tab-sheet-title">Open Escalations (Day 1 to 90)</div><div class="cap">New joiners flagged for follow-up</div><div id="opsEsc"></div></div>
       </div>
     </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample data with made-up IDs. Needs the future ServiceNow PEX setup, so it replaces today's weekly Excel tracking.</div>
-  </div></div></div>
-</section>
-
-<section id="hm" hidden>
-  <div class="stage"><div class="stage-inner"><div class="dash">
-    <div class="hdr"><div><h1>Onboarding | My New Hires</h1><div class="sub">Hiring manager view: is my new hire ready, and what do I still need to do?</div></div>
-      <div class="asof">Refreshed daily | Shows only the viewer's own hires<br>Phase: Later (needs the new portal). All values are samples</div></div>
-    <div class="fbar"><div class="tab-filter"><div class="f-title">My Hires</div><select><option>(All 4)</option></select></div><div class="tab-filter"><div class="f-title">Start Date</div><select><option>Next 60 days</option></select></div><div class="tab-filter"><div class="f-title">Status</div><select><option>(All)</option></select></div><div class="tab-text-obj" style="margin-left:auto;padding:0 0 4px;color:#898989">Sample manager with 4 upcoming hires</div></div>
-    <div class="vbody">
-      <div class="vrow" style="grid-template-columns:repeat(5,1fr)" id="hmTiles"></div>
-      <div class="vrow" style="grid-template-columns:1.75fr 1fr;flex:1;min-height:0">
-        <div class="panel"><div class="tab-sheet-title">Progress by New Hire</div><div class="cap">Each step's status. Hover a cell for the detail and who owns it.</div><div id="hmGrid"></div><div id="hmGridLegend" style="margin-top:6px"></div></div>
-        <div class="panel"><div class="tab-sheet-title">My To-Do</div><div class="cap">Tasks that are mine, soonest first</div><div id="hmTodo"></div></div>
-      </div>
-      <div class="vrow" style="grid-template-columns:1fr;height:200px">
-        <div class="panel" style="margin-right:20px"><div class="tab-sheet-title">Countdown to Day 1</div><div class="cap">Each bar runs from offer accepted to start date. Red line is today.</div><div id="hmGanttLegend"></div><div id="hmGantt"></div></div>
-      </div>
-    </div>
-    <div class="foot">Mock-up for discussion (v0.7). Sample hires shown by role, not name. Each manager sees only their own hires. Needs task data from the new onboarding portal.</div>
+    <div class="foot">Mock-up for discussion (v0.8). Kept as requirements for a ServiceNow report beside the PEX coordinator portal (caseload and work queues). Separate from the tracker PEX uses for day-to-day delivery today. Sample data with made-up IDs.</div>
   </div></div></div>
 </section>
 
@@ -1547,14 +1556,14 @@ window.TAB_PALETTES = {
   function line(w, o) {
     const f = getFmt(o.format), xs = o.x, ser = o.series, h = o.height || 220;
     const L = 44, R = o.endLabels ? Math.max(...ser.map(s => tw(s.name, 11))) + 14 : 24, top = 10, B = 28;
-    const vals = ser.flatMap(s => s.values.filter(v => v != null));
+    const vals = ser.flatMap(s => s.values.filter(v => v != null)).concat(o.refLine != null ? [o.refLine] : []);
     const ticks = niceTicks(o.zero === false ? Math.min(...vals) : Math.min(0, ...vals), Math.max(...vals), Math.max(1, Math.min(4, Math.floor((h - top - B) / 30))));
     const y = lin(ticks[0], ticks[ticks.length - 1], h - B, top), x = lin(0, xs.length - 1, L + 6, w - R);
     let s = svgOpen(w, h) + yAxis(y, ticks, L, w - R + 4, f, o.axisTitle, (h - B + top) / 2);
     const every = Math.ceil(xs.length / Math.max(2, Math.floor((w - L - R) / 56)));
     xs.forEach((d, i) => { if (i % every === 0) s += `<text class="ax-tick" x="${x(i)}" y="${h - B + 16}" text-anchor="middle">${esc(d)}</text>`; });
     if (o.band) s += `<rect class="ref-band" x="${L}" y="${y(o.band[1])}" width="${w - R - L}" height="${y(o.band[0]) - y(o.band[1])}"/>`;
-    if (o.refLine != null) s += `<line class="ref" x1="${L}" x2="${w - R}" y1="${y(o.refLine)}" y2="${y(o.refLine)}"/><text class="ax-tick" x="${L + 4}" y="${y(o.refLine) - 4}">${esc(o.refLabel || f(o.refLine))}</text>`;
+    if (o.refLine != null) { const ry = y(o.refLine), ly = ry - 4 < top + 8 ? ry + 13 : ry - 4; s += `<line class="ref" x1="${L}" x2="${w - R}" y1="${ry}" y2="${ry}"/><text class="ax-tick" x="${L + 4}" y="${ly}">${esc(o.refLabel || f(o.refLine))}</text>`; }
     ser.forEach((sr, j) => {
       const c = sr.color || colorOf(o, j);
       const pts = sr.values.map((v, i) => v == null ? null : [x(i), y(v)]);
@@ -1895,57 +1904,73 @@ window.ONBD_GEO = {"w":1000.0,"h":557.4,"countries":[{"id":"242","name":"Fiji","
 
 </script>
 <script>
-/* Executive View data and field spec.
-   Sources: Onboarding_Dashboard_Planning_UPDATED_v3.1.xlsx (Dashboard Fields, HAM Equipment
-   Insight) and the v4 design brief. PEX tiles follow PEX's own SLAs and targets (People
-   Experience 2026 Dashboard and the Aug 2026 monthly performance deck); their values are samples.
+/* Executive View data and field spec (v0.8, after the Dec 10 review).
+   Sources: Onboarding Surveys Final Set (question IDs), the Onboarding Reimagined process tree
+   (draft v0.9.4), the PEX walkthrough (Nov 26) and the HAM Pro Report (equipment actuals).
+   PEX goals are PEX's own standard goals. Everything except the equipment figures is a sample.
 
-   kind:   'real' = figure from a named report, 'sample' = placeholder, 'none' = no data source yet
-   status: data status, not performance. 'g' available, 'a' partial (needs integration or build),
-           'r' no data source yet */
+   kind:    'real' = figure from a named report, 'sample' = placeholder, 'none' = no data source yet
+   status:  data status, not performance. 'g' in Helix today, 'a' the data exists but needs blending
+            or a path into Helix, 'r' a piece of it isn't captured yet
+   q:       survey question IDs from the final question set
+   adopted: recommended by PEX workforce insights, adopted Dec 10, sign-off to confirm */
 window.ONBD = {
+  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+
   /* Sections, top-down: the 35,000 ft view first, then the new hire, then the people around them. */
   sections: [
-    { key: 'out', label: 'Program Outcomes', sub: 'Is onboarding working?', cols: 4, tiles: [
-      { id: 'overall', name: 'Overall Onboarding Score', phase: 'p1', value: '76%', target: 'Target TBC', kind: 'sample', status: 'a', spark: [.72, .75, .76],
-        src: 'Glint via Helix', type: 'Measure %, KPI + trend', note: 'Weighted average of about 8 or 9 survey questions. Trend shows Week 2, Day 30 and Day 90.' },
-      { name: 'Productive by Day 90', phase: 'p1', value: '74', target: '/ 100, +18 since Day 30', kind: 'sample', status: 'a',
-        src: 'Hiring-manager survey (new question)', type: 'Measure %, KPI', note: 'Manager rating on a 5-point scale at Day 90, converted to 0 to 100 like Glint scores. The change since Day 30 matters more than the Day 30 level.' },
-      { name: 'Quality of Hire', phase: 'p1', value: '72', target: 'Index', kind: 'sample', status: 'g',
-        src: 'Tableau (existing)', type: 'Measure, KPI', note: 'Already exists in Tableau.' },
-      { name: '1st-Year Attrition', phase: 'p1', value: '11%', target: 'Lower is better', kind: 'sample', status: 'g',
-        src: 'Workday / Tableau', type: 'Measure %, KPI + trend', note: 'New hires who leave within their first year.' },
+    { key: 'out', label: 'Program Outcomes', sub: 'Is onboarding working? Trend by month, 2026', cols: 4, tiles: [
+      { id: 'overall', name: 'Overall Onboarding Score', phase: 'p1', value: '78%', target: 'Target TBC', delta: '▲ 4 pts since Jan', kind: 'sample', status: 'a',
+        trend: [74, 74, 75, 76, 75, 77, 77, 78, 78], unit: '%',
+        src: 'Glint via Helix', type: 'Measure %, KPI + trend', q: 'NH30_02, NH90_02',
+        note: 'Proposed: % favorable on "Overall, I\'ve had a good onboarding experience", asked the same way at Day 30 and Day 90. Martina to confirm.' },
+      { id: 'prod', name: 'Productivity at Day 90', phase: 'p1', value: '76%', target: 'Target 80%', delta: '4 pts below target', kind: 'sample', status: 'a',
+        trend: [71, 72, 72, 73, 74, 74, 75, 76, 76], ref: 80, unit: '%',
+        src: 'Glint via Helix', type: 'Measure %, KPI + trend', q: 'NH90_06',
+        note: '"I feel productive and am contributing effectively in my role", % favorable at Day 90. Target 80 was Janine\'s example (Dec 10), to confirm. Growth from Week 1 is in the chart below.' },
+      { id: 'qoh', name: 'Quality of Hire', phase: 'p1', value: '72', target: 'Index', delta: '▲ 3 since Jan', kind: 'sample', status: 'g',
+        trend: [69, 69, 70, 70, 71, 71, 72, 72, 72], unit: '',
+        src: 'Tableau (existing)', type: 'Measure, KPI + trend', q: 'HM90_02',
+        note: 'Already in Tableau. HM90_02 ("satisfied with the quality of candidate hired") is kept word for word to protect its trend. Martina to confirm it is the same measure.' },
+      { id: 'attr', name: '1st-Year Attrition', phase: 'p1', value: '11.0%', target: 'Lower is better', delta: '▼ 1.5 pts since Jan', kind: 'sample', status: 'g',
+        trend: [12.5, 12.4, 12.1, 12.0, 11.8, 11.6, 11.4, 11.2, 11.0], unit: '%',
+        src: 'Workday via Helix', type: 'Measure %, KPI + trend',
+        note: 'New hires who leave within their first year, rolling 12 months.' },
     ] },
-    { key: 'nh', label: 'New Hire Success', sub: 'What the new hire experiences: survey buckets and equipment', cols: 6, tiles: [
+    { key: 'nh', label: 'New Hire Success', sub: 'Survey buckets from the final question set, and equipment', cols: 6, tiles: [
       { name: 'Early Readiness & Navigation', phase: 'p1', value: '78%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey bucket, % favorable', note: 'Tasks, equipment and access, knowing where to get help.' },
+        src: 'Glint via Helix', type: 'Survey bucket, % favorable', q: 'NHW1_02, NHW1_03, NHW1_06, NH30_07',
+        note: 'Pre-Day 1 instructions, equipment and systems ready, knowing where to get help and find information.' },
       { name: 'Support & Connection', phase: 'p1', value: '81%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey bucket, % favorable', note: 'Manager, team and buddy support; belonging.' },
+        src: 'Glint via Helix', type: 'Survey bucket, % favorable', q: 'NHW1_01, NH30_03, NH30_06, NH90_03, NH90_07, NH90_08, NH90_BUDDY_HELP',
+        note: 'Feeling welcomed, manager support, team and cross-team connections, buddy help.' },
       { name: 'Role Clarity & Ramp-Up', phase: 'p1', value: '73%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey bucket, % favorable', note: 'Expectations, resources to contribute, role matches what was described.' },
+        src: 'Glint via Helix', type: 'Survey bucket, % favorable', q: 'NHW1_05, NH30_04, NH30_05, NH30_08, NH30_09, NH90_04, NH90_05',
+        note: '30 and 90-day plans, what success looks like, how the role fits, feedback and priorities.' },
       { name: 'Laptop Delivered by Day 1', phase: 'tbc', value: '97.5%', target: 'Target 98%', gap: '▼ 0.5 pts', kind: 'real', status: 'a',
         period: 'HAM Pro Report, Jan-May 2026', foot: 'May: 90.9% (NA, LATAM misses)',
-        src: 'Power BI (HAM Pro Report), owner Milad; source and cadence to confirm', type: 'Measure %, KPI + status', note: '586 of 601 delivered on or before Day 1. Delivery SLA not yet signed off (PRD P-07).' },
+        src: 'Power BI (HAM Pro Report), owner Melat; source and cadence to confirm', type: 'Measure %, KPI + status', note: '586 of 601 delivered on or before Day 1. Delivery SLA not yet signed off (PRD P-07).' },
       { name: 'Loaner Reliance Rate', phase: 'tbc', value: '23.8%', target: 'Target TBC', kind: 'real', status: 'a',
         period: 'HAM Pro Report, Jan-May 2026', foot: '144 of 604 started on a loaner',
-        src: 'Power BI (HAM Pro Report), owner Milad; source and cadence to confirm', type: 'Measure %, KPI + trend', note: 'ROI proxy for temporary device cost. About half of NA starts each month.' },
+        src: 'Power BI (HAM Pro Report), owner Melat; source and cadence to confirm', type: 'Measure %, KPI + trend', note: 'ROI proxy for temporary device cost. About half of NA starts each month.' },
       { name: 'Late-Notice Rate (<14 days)', phase: 'tbc', value: '41.9%', target: 'Target TBC', kind: 'real', status: 'a',
         period: 'HAM Pro Report, Jan-May 2026', foot: '253 of 604 requests',
-        src: 'Power BI (HAM Pro Report), owner Milad; source and cadence to confirm', type: 'Measure %, KPI + trend', note: 'ROI proxy for process delay. Top reason for late laptops.' },
+        src: 'Power BI (HAM Pro Report), owner Melat; source and cadence to confirm', type: 'Measure %, KPI + trend', note: 'ROI proxy for process delay. Top reason for late laptops. The process tree orders laptops at least 14 days before start.' },
     ] },
-    { key: 'hm', label: 'Hiring Managers', sub: 'Manager survey', cols: 4, tiles: [
-      { name: 'HM Readiness', phase: 'p1', value: '74%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey bucket, % favorable', note: 'Did the manager know their tasks and have what they needed before Day 1?' },
-      { name: 'HM Enablement', phase: 'p1', value: '70%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey bucket, % favorable', note: 'Portal, PEX support and guidance for setting expectations.' },
-      { name: 'HM Overall / CSAT', phase: 'p1', value: '82%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey item, % favorable', note: 'Overall satisfaction with how the new hire was onboarded.' },
+    { key: 'hm', label: 'Hiring Managers', sub: 'Day 90 manager survey, plus the Day 1 meeting', cols: 3, tiles: [
+      { name: 'Onboarding Made It Easy', phase: 'p1', value: '74%', target: 'Target TBC', kind: 'sample', status: 'a',
+        src: 'Glint via Helix', type: 'Survey item, % favorable', q: 'HM90_01',
+        note: '"Equinix\'s onboarding process made it easy for me to onboard my new hire." Anchor question.' },
+      { name: 'New Hire Meeting Expectations', phase: 'p1', value: '79%', target: 'Target 95%', kind: 'sample', status: 'a',
+        src: 'Glint via Helix', type: 'Survey item, % favorable', q: 'HM90_03',
+        note: '"My new hire is meeting the performance expectations for their role at this stage." Anchor question. The process tree aims for 95% meeting first performance expectations.' },
       { name: 'Day 1 Manager Meeting', phase: 'p1', value: '88%', target: 'Target TBC', kind: 'sample', status: 'a',
-        src: 'Glint via Helix', type: 'Survey item, % yes', note: 'New survey question: did the manager meet the new hire on their first day?' },
+        src: 'Glint via Helix', type: 'Survey item, % yes', q: 'NHW1_04',
+        note: 'Asked of the new hire in Week 1: "My manager met with me on my first day." Yes or no.' },
     ] },
     { key: 'pex', label: 'PEX', sub: 'From offer accepted', cols: 3, tiles: [
-      { name: 'Cases Resolved in SLA', phase: 'p1', value: '88%', target: 'Goal 90%', gap: 'TET', kind: 'sample', status: 'g',
-        src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', sug: 'Suggested by PEX workforce insights (Nov 26). Needs approval before build.', note: 'Total elapsed time (TET): share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership.' },
+      { name: 'Cases Resolved in SLA', phase: 'p1', value: '88%', target: 'Goal 90%', gap: 'TET', kind: 'sample', status: 'g', adopted: true,
+        src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', note: 'Total elapsed time (TET): share of onboarding cases resolved within the time PEX promises. A top metric for PEX leadership.' },
       { name: 'Onboarding QA', phase: 'p1', value: '94%', target: 'Goal 98%', kind: 'sample', status: 'g',
         src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal', note: 'Audited onboarding transactions with no critical error. Already a PEX metric (critical and overall).' },
       { name: 'Onboarding Cases per New Hire', phase: 'p1', value: '1.3', target: 'Lower is better', kind: 'sample', status: 'g',
@@ -1954,17 +1979,33 @@ window.ONBD = {
   ],
 
   /* First 90 Days: % favorable per bucket at each survey wave (sample). */
-  waves: ['Week 2', 'Day 30', 'Day 90'],
+  waves: ['Week 1', 'Day 30', 'Day 90'],
   first90: [
     { name: 'Early Readiness & Navigation', values: [76, 79, 80], color: '#4E79A7' },
     { name: 'Support & Connection', values: [83, 81, 79], color: '#59A14F' },
     { name: 'Role Clarity & Ramp-Up', values: [69, 73, 77], color: '#F28E2B' },
-    { name: 'Hiring Managers', values: [74, 71, null], color: '#B07AA1', dashed: true },
   ],
 
+  /* Productivity, Week 1 to Day 90 (sample). The final set asks about productivity only at Day 90,
+     so the thread uses the closest question at each earlier wave. */
+  productivity: {
+    x: ['Week 1', 'Day 30', 'Day 90'],
+    labels: ['Set up to work', 'Knows what success looks like', 'Feels productive'],
+    qs: ['NHW1_03', 'NH30_05', 'NH90_06'],
+    newHire: [70, 73, 76],
+    manager: [null, null, 79],
+    target: 80,
+  },
+
   /* New hires per month: sample data. */
-  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
   hiresByMonth: [150, 140, 170, 190, 210, 240, 200, 180, 205],
+
+  /* Work arrangement mix (sample). Remote / On-Site also stays as a filter. */
+  arrangement: [
+    { label: 'On-site', value: .58, color: '#4E79A7' },
+    { label: 'Hybrid', value: .29, color: '#A0CBE8' },
+    { label: 'Remote', value: .13, color: '#F28E2B' },
+  ],
 
   /* Regional split: sample data, adds up to the sample monthly total (1,685). */
   regions: [
@@ -1988,6 +2029,25 @@ window.ONBD = {
     { name: 'Hong Kong', region: 'APAC', lon: 114.2, lat: 22.3, w: 10 },
   ],
 
+  /* PEX Detail, Where Delays Happen: checkpoints from the onboarding process tree, offer accepted
+     to Day 30, in time order. on = % on time (sample, except the laptop actual). st = data status today. */
+  steps: [
+    { step: 'Employee profile created in Workday', owner: 'PEX', when: 'Within SLA, after offer', on: .95, st: 'a', src: 'Workday', note: 'Workday has the dates. Path into Helix to confirm.' },
+    { step: 'Background check Part 1 clear', owner: 'PEX + First Advantage', when: 'Wednesday before start', on: .91, st: 'a', src: 'Workday background check integration', note: 'Criminal and ID checks. If not clear, the start date moves.' },
+    { step: 'Preboarding tasks done', owner: 'New hire', when: '3 days before start', on: .84, st: 'a', src: 'Workday tasks', note: 'Profile, right to work section 1, tax and banking, photo.' },
+    { step: 'Laptop working on Day 1', owner: 'IT', when: 'Day 1', on: .975, st: 'a', kind: 'real', src: 'HAM Pro Report (Power BI), owner Melat', note: 'Actual, Jan-May 2026. Target 98%.' },
+    { step: 'Started on the confirmed date', owner: 'TBC', when: 'Day 1', on: .86, st: 'a', src: 'Workday (owner TBC)', note: 'Same measure as Start Date Held.' },
+    { step: 'Right to work verified', owner: 'PEX', when: 'By Day 3', on: .90, st: 'r', src: 'Not identified yet', note: 'I-9 section 2 in the US. Source to confirm with Kwabena.' },
+    { step: 'Payroll-ready', owner: 'PEX', when: 'By Day 5', on: .92, st: 'r', src: 'Not identified yet', note: 'Source to confirm with Kwabena.' },
+    { step: 'Background check Part 2 clear', owner: 'PEX + First Advantage', when: 'By Day 30', on: .88, st: 'a', src: 'Workday background check integration', note: 'Education and employment checks.' },
+  ],
+
+  /* Background check drill-down: stages from the process tree. Pending Janine's reports. */
+  bgcStages: [
+    { label: 'Invite to submitted', value: 2.5, note: 'Invite goes out at verbal offer, from Workday to First Advantage. Candidate fills in the form.' },
+    { label: 'Submitted to Part 1 clear', value: 6.0, note: 'Criminal and national ID checks. Needed by the Wednesday before start.' },
+    { label: 'Part 1 to Part 2 clear', value: 15.0, note: 'Education and employment checks. Due by Day 30.' },
+  ],
 };
 
 </script>
@@ -2001,38 +2061,53 @@ window.ONBD = {
   const tip = rows => `data-tip="${esc(JSON.stringify(rows))}"`;
   const fmtInt = n => n.toLocaleString('en-US');
 
-  /* Data status: shown as the tile's left bar and in a color legend */
-  const ST = { g: { label: 'Available', color: '#4CAF50' }, a: { label: 'Partial', color: '#FFC107' }, r: { label: 'No Data Source', color: '#F44336' } };
-  const ST_LONG = { g: 'Available', a: 'Partial (needs integration or build)', r: 'No data source yet' };
+  /* Data status, as agreed on Dec 10: shown as the tile's left bar and in a color legend */
+  const ST = { g: { label: 'Available', color: '#4CAF50' }, a: { label: 'Partial', color: '#FFC107' }, r: { label: 'Missing', color: '#F44336' } };
+  const ST_LONG = { g: 'Available: in Helix today', a: 'Partial: the data exists, but needs blending or a path into Helix', r: 'Missing: a piece of it isn\'t captured yet' };
   const KIND = { real: 'Actual', sample: 'Sample', none: 'Not measured' };
   const PH = { p1: 'Phase 1', tbc: 'TBC', ns: 'Later' };
+  const ADOPTED = 'Recommended by PEX workforce insights (Nov 26). Adopted Dec 10, can be removed later. Sign-off to confirm (Janine, likely Pete).';
   $('#statusLegend').innerHTML = V.legend({ title: 'Data Status', items: ['g', 'a', 'r'].map(k => ST[k].label), colors: ['g', 'a', 'r'].map(k => ST[k].color), inline: true });
   $('#statusLegend .tab-legend').style.marginLeft = 'auto';
   $('#statusLegend').style.marginLeft = 'auto';
 
-  /* Long notes wrap inside the tooltip */
-  const css = document.createElement('style');
-  css.textContent = '';
-  document.head.appendChild(css);
-
   /* ---------------- KPI strip ---------------- */
   function tileHtml(t) {
-    const rows = [['Measure', t.name], ['Phase', PH[t.phase] || '-']].concat(t.sug ? [['Approval', t.sug]] : []).concat([ ['Value', t.pulse ? 'See tile' : t.value + (t.kind === 'sample' ? ' (sample)' : '')], ['Data Status', ST_LONG[t.status]], ['Source', t.src], ['Field Type', t.type], ['Note', t.note]]);
-    const body = t.pulse
-      ? `<div class="pulse">${t.pulse.map(([k, v]) => v == null ? `<div class="opt"><b>-</b><span>${k} (opt.)</span></div>` : `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}<span class="t-tgt" style="padding-bottom:1px">${esc(t.target)}</span></div>`
-      : `<div class="t-row"><span class="t-val" ${t.id ? `id="v-${t.id}"` : ''}>${esc(t.value)}</span><span class="t-tgt">${esc(t.target)}</span>${t.gap ? `<span class="t-gap">${esc(t.gap)}</span>` : ''}</div>`;
+    const rows = [['Measure', t.name], ['Phase', PH[t.phase] || '-']]
+      .concat(t.adopted ? [['Status', ADOPTED]] : [])
+      .concat([['Value', t.value + (t.kind === 'sample' ? ' (sample)' : '')], ['Data Status', ST_LONG[t.status]], ['Source', t.src]])
+      .concat(t.q ? [['Survey Questions', t.q]] : [])
+      .concat([['Field Type', t.type], ['Note', t.note]]);
+    const body = `<div class="t-row"><span class="t-val">${esc(t.value)}</span><span class="t-tgt">${esc(t.target)}</span>${t.gap ? `<span class="t-gap">${esc(t.gap)}</span>` : ''}</div>` +
+      (t.delta ? `<div class="t-delta">${esc(t.delta)}</div>` : '');
     const src = t.kind === 'real' ? (t.foot ? `${esc(t.foot)}<br>${esc(t.period)}` : esc(t.period)) : 'Sample value';
-    return `<div class="tile ${t.kind}" style="--st:${ST[t.status].color}" ${tip(rows)}>
-      <div class="t-name">${esc(t.name)}${t.phase ? `<span class="t-ph ${t.phase}">${PH[t.phase]}</span>` : ''}${t.sug ? '<span class="t-ph sug">Suggested</span>' : ''}</div>${body}
-      ${t.spark ? `<div class="t-spark" data-spark="${t.id}"></div>` : ''}
-      <div class="t-src" ${t.id ? `id="s-${t.id}"` : ''}>${src}</div></div>`;
+    return `<div class="tile ${t.kind}${t.trend ? ' has-trend' : ''}" style="--st:${ST[t.status].color}" ${tip(rows)}>
+      <div class="t-name">${esc(t.name)}${t.phase ? `<span class="t-ph ${t.phase}">${PH[t.phase]}</span>` : ''}${t.adopted ? '<span class="t-ph sug">Adopted</span>' : ''}</div>${body}
+      ${t.trend ? `<div class="t-trend" data-trend="${t.id}"></div>` : ''}
+      <div class="t-src">${src}</div></div>`;
   }
-  const row = sec => `<div class="kgrp"><div class="c-head"><span>${esc(sec.label)}</span><small>${esc(sec.sub || '')}</small></div><div class="ktiles" style="grid-template-columns:repeat(${sec.cols},1fr)">${sec.tiles.map(tileHtml).join('')}</div></div>`;
+
+  /* Trend inside a tile: a line sheet with axes hidden, first and last month labelled, optional target line */
+  function miniTrend(el, t) {
+    const w = el.clientWidth || 170, h = el.clientHeight || 56, v = t.trend, m = D.months;
+    const all = t.ref != null ? v.concat(t.ref) : v, lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * .2 || 1;
+    const x = i => 6 + i * (w - 12) / (v.length - 1), y = d => 4 + (hi + pad - d) / (hi - lo + 2 * pad) * (h - 18);
+    const f = d => (d % 1 ? d.toFixed(1) : d) + (t.unit || '');
+    let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t.name)} by month">`;
+    if (t.ref != null) s += `<line x1="0" x2="${w}" y1="${y(t.ref).toFixed(1)}" y2="${y(t.ref).toFixed(1)}" stroke="#898989" stroke-dasharray="3 3"/><text class="mt" x="2" y="${(y(t.ref) + 11).toFixed(1)}">${f(t.ref)}</text>`;
+    s += `<path d="M${v.map((d, i) => x(i).toFixed(1) + ',' + y(d).toFixed(1)).join('L')}" fill="none" stroke="#4E79A7" stroke-width="1.6" stroke-linejoin="round"/>`;
+    v.forEach((d, i) => {
+      const last = i === v.length - 1;
+      s += `<circle cx="${x(i).toFixed(1)}" cy="${y(d).toFixed(1)}" r="${last ? 2.8 : 6}" fill="${last ? '#4E79A7' : 'transparent'}" ${tip([['Month', m[i] + ' 2026'], [t.name, f(d) + ' (sample)']])}/>`;
+    });
+    s += `<text class="mt" x="2" y="${h - 2}">${m[0]}</text><text class="mt" x="${w - 2}" y="${h - 2}" text-anchor="end">${m[m.length - 1]}</text>`;
+    el.innerHTML = s + '</svg>';
+  }
+
+  const row = (sec, cls) => `<div class="kgrp ${cls || ''}"><div class="c-head"><span>${esc(sec.label)}</span><small>${esc(sec.sub || '')}</small></div><div class="ktiles" style="grid-template-columns:repeat(${sec.cols},1fr)">${sec.tiles.map(tileHtml).join('')}</div></div>`;
   const [out, nh, hm, pex] = D.sections;
-  $('#kpis').innerHTML = `<div class="krow">${row(out)}</div><div class="krow">${row(nh)}</div><div class="krow" style="grid-template-columns:1fr 1fr">${row(hm)}${row(pex)}</div>`;
-  D.sections.forEach(c => c.tiles.forEach(t => {
-    if (t.spark) V.sparkline(document.querySelector(`[data-spark="${t.id}"]`), { values: t.spark, height: 26, color: '#4E79A7' });
-  }));
+  $('#kpis').innerHTML = `<div class="krow">${row(out, 'out')}</div><div class="krow">${row(nh)}</div><div class="krow" style="grid-template-columns:1fr 1fr">${row(hm)}${row(pex)}</div>`;
+  out.tiles.forEach(t => { if (t.trend) miniTrend(document.querySelector(`[data-trend="${t.id}"]`), t); });
 
   /* ---------------- Map: filled map, Web Mercator ---------------- */
   const LAT0 = 78, LAT1 = -58, merc = l => Math.log(Math.tan(Math.PI / 4 + (Math.max(LAT1, Math.min(LAT0, l)) * Math.PI / 180) / 2));
@@ -2058,7 +2133,7 @@ window.ONBD = {
     m += `<g class="rlbl" data-region="${r.key}" pointer-events="none"><text x="${x}" y="${y - 6}" text-anchor="middle" class="n">${fmtInt(r.hires)}</text><text x="${x}" y="${y + 13}" text-anchor="middle">${esc(r.label)}</text></g>`;
   });
   $('#map').innerHTML = m + '</svg>';
-  $('#regionLegend').innerHTML = V.legend({ title: 'Region', items: D.regions.map(r => r.label), colors: D.regions.map(r => r.color) });
+  $('#regionLegend').innerHTML = V.legend({ title: 'Region', items: D.regions.map(r => r.label), colors: D.regions.map(r => r.color), inline: true });
 
   function highlightRegion(key) {
     document.querySelectorAll('#map [data-region]').forEach(el => el.classList.toggle('faded', !!key && el.dataset.region !== key));
@@ -2072,13 +2147,27 @@ window.ONBD = {
   $('#fRegion').addEventListener('change', e => highlightRegion(e.target.value === '(All)' ? null : e.target.value));
   document.querySelectorAll('#regionLegend .lg-item').forEach((it, i) => it.addEventListener('click', () => highlightRegion($('#fRegion').value === D.regions[i].key ? null : D.regions[i].key)));
 
-  V.line('#trend', { x: D.months, xField: 'Month', measure: 'New Hires', format: 'int', height: 92, markers: true, zero: false,
+  V.hbar('#arr', { dim: 'Work Arrangement', measure: '% of new hires (sample)', format: 'pct', max: 1, rowHeight: 19, sort: false,
+    data: D.arrangement.map(a => ({ label: a.label, value: a.value, color: a.color })) });
+
+  V.line('#trend', { x: D.months, xField: 'Month', measure: 'New Hires', format: 'int', height: 84, markers: true, zero: false,
     series: [{ name: 'New Hires', values: D.hiresByMonth, color: '#4E79A7' }] });
 
   /* ---------------- First 90 Days (sample) ---------------- */
-  $('#f90Legend').innerHTML = V.legend({ title: 'Bucket', items: D.first90.map(x => x.name), colors: D.first90.map(x => x.color), inline: true });
-  V.line('#f90', { x: D.waves, xField: 'Survey Wave', dim: 'Bucket', measure: '% Favorable (sample)', format: v => v + '%', height: 250, markers: true, zero: false,
-    series: D.first90 });
+  $('#f90Legend').innerHTML = V.legend({ title: '', items: ['Early Readiness', 'Support & Connection', 'Role Clarity'], colors: D.first90.map(x => x.color), inline: true });
+  const P = D.productivity;
+  $('#prodLegend').innerHTML = V.legend({ title: '', items: ['New hire', 'Manager (HM90_03)'], colors: ['#4E79A7', '#F28E2B'], inline: true });
+  /* Heights come from the layout, so draw again once the web font has loaded (it changes the header heights) */
+  const drawF90 = () => {
+    const H = Math.max(150, ($('#f90').clientHeight || 220) - 2);
+    V.line('#f90', { x: D.waves, xField: 'Survey Wave', dim: 'Bucket', measure: '% Favorable (sample)', format: v => v + '%', height: H, markers: true, zero: false,
+      series: D.first90 });
+    V.line('#prod', { x: P.x, xField: 'Wave', dim: 'View', measure: '% Favorable (sample)', format: v => v + '%', height: H, markers: true, zero: false,
+      refLine: P.target, refLabel: 'Target ' + P.target,
+      series: [{ name: 'New hire', values: P.newHire, color: '#4E79A7' }, { name: 'Manager (HM90_03)', values: P.manager, color: '#F28E2B' }] });
+  };
+  drawF90();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawF90);
 
   $('#revert').addEventListener('click', () => { $('#fPersona').value = 'All'; highlightRegion(null); });
 
@@ -2105,108 +2194,139 @@ window.ONBD = {
     applyZoom();
   }));
   document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab-tabs [data-tab="${b.dataset.goto}"]`).click()));
-  window.ONBD_UI = { tileHtml, ST, PH };
+  window.ONBD_UI = { tileHtml, ST, ST_LONG, PH, ADOPTED };
   /* PEX header on the Executive View opens the PEX Detail sheet, like a Tableau navigation action */
   document.querySelectorAll('.kgrp .c-head').forEach(h => { if (h.textContent.trim().startsWith('PEX')) { h.style.cursor = 'pointer'; h.title = 'Open PEX Detail'; h.querySelector('small').textContent += '  |  open detail >'; h.addEventListener('click', () => document.querySelector('.tab-tabs [data-tab="pex"]').click()); } });
 
   /* ---------------- Definitions tab ---------------- */
   const sw = k => `<span class="sw" style="background:${ST[k].color}"></span>${ST[k].label}`;
+  const tag = (cls, txt) => `<span class="t-ph ${cls}" style="float:none;margin:0">${txt}</span>`;
   const dim = s => `<span class="pill">${esc(s)}</span>`, mea = s => `<span class="pill m">${esc(s)}</span>`;
+  const qs = s => `<br><span style="color:#898989">${esc(s)}</span>`;
   const table = (cols, rows, widths) => `<table class="tab-xtab"><thead><tr>${cols.map((c, i) => `<th${widths && widths[i] ? ` style="width:${widths[i]}"` : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const sheet = (title, body) => `<div class="sheet"><div class="tab-sheet-title">${title}</div>${body}</div>`;
 
   const measures = [];
-  D.sections.forEach(c => c.tiles.forEach(t => measures.push([esc(c.label), esc(t.name) + (t.phase ? ' (' + PH[t.phase] + ')' : '') + (t.sug ? ', Suggested' : ''), sw(t.status), KIND[t.kind], esc(t.src), esc(t.note)])));
-  measures.push(['Trend', 'First 90 Days', sw('a'), KIND.sample, 'Glint surveys', '% favorable per bucket at Week 2, Day 30 and Day 90.']);
-  measures.push(['Volume', 'New Hires by Region', sw('g'), KIND.sample, 'Workday', 'Region, country and work location are PRD filters.']);
-  measures.push(['Volume', 'New Hires by Month', sw('g'), KIND.sample, 'Workday', '']);
+  D.sections.forEach(c => c.tiles.forEach(t => measures.push([esc(c.label), esc(t.name) + (t.phase ? ' (' + PH[t.phase] + ')' : '') + (t.adopted ? ', Adopted' : ''), sw(t.status), KIND[t.kind], esc(t.src) + (t.q ? qs(t.q) : ''), esc(t.note)])));
+  measures.push(['Trend', 'First 90 Days: survey buckets', sw('a'), KIND.sample, 'Glint via Helix', '% favorable per bucket at Week 1, Day 30 and Day 90. Each wave asks its own questions.']);
+  measures.push(['Trend', 'Productivity, Week 1 to Day 90', sw('a'), KIND.sample, 'Glint via Helix' + qs('NHW1_03, NH30_05, NH90_06, HM90_03'), 'A different question at each wave. Only Day 90 asks about productivity directly. Target 80 (example).']);
+  measures.push(['Volume', 'New Hires by Region and Month', sw('g'), KIND.sample, 'Workday via Helix', 'Region, country and work location are PRD filters.']);
+  measures.push(['Volume', 'Work Arrangement Mix', sw('g'), KIND.sample, 'Workday via Helix', 'Share of new hires on-site, hybrid and remote.']);
   measures.push(['Volume', 'NHO Attendance (future)', sw('r'), KIND.none, 'TBD', 'No way to record attendance yet.']);
 
   $('#defsBody').innerHTML = `
-<div class="hdr"><div><h1>Definitions</h1><div class="sub">Onboarding Dashboard | Executive View</div></div></div>
-${sheet('Measures', table(['Group', 'Measure', 'Data Status', 'Value Shown', 'Source', 'Notes'], measures, ['13%', '19%', '10%', '9%', '15%', '']))}
-${sheet('Design Choices (v0.6)', table(['Choice', 'Why'], [
+<div class="hdr"><div><h1>Definitions</h1><div class="sub">Onboarding Dashboard | v0.8, after the Dec 10 review</div></div></div>
+${sheet('Status Key', table(['Mark', 'Meaning'], [
+  [sw('g'), 'In Helix today. Ready to build.'],
+  [sw('a'), 'The data exists, but needs blending (two or three measures combined) or a path into Helix.'],
+  [sw('r'), 'A piece of it isn\'t captured yet.'],
+  [tag('p1', 'Phase 1'), 'Possible by March.'],
+  [tag('tbc', 'TBC'), 'The data exists; the path into Helix is unclear.'],
+  [tag('ns', 'Later'), 'Needs data that isn\'t captured yet.'],
+  [tag('sug', 'Adopted'), 'Recommended by PEX workforce insights. Adopted Dec 10 and can be removed later. Sign-off to confirm (Janine, likely Pete).'],
+], ['16%', '']))}
+${sheet('Measures', table(['Group', 'Measure', 'Data Status', 'Value Shown', 'Source and Questions', 'Notes'], measures, ['12%', '18%', '9%', '8%', '20%', '']))}
+${sheet('Decisions from the Dec 10 Review', table(['Decision', 'Detail'], [
+  ['Executive View is the MVP', 'Align Martina on it first. PEX Detail goes forward too, as the second priority.'],
+  ['PEX Operations moves to ServiceNow', 'Day-to-day PEX work belongs in a ServiceNow report beside the PEX portal. The sheet stays here as requirements for that build.'],
+  ['No hiring manager page', 'Hiring managers won\'t use the dashboard. They get what they need through Sidekick. Their survey results stay on the Executive View.'],
+  ['PEX recommendations adopted', 'TET, on time by step, and AI deflection are in. They can be removed later.'],
+  ['Filters', 'Start Cohort is gone. Period becomes Timeline (month, quarter or year to date). Remote / On-Site stays, so results can be compared, and a work arrangement mix is added.'],
+  ['Trends on the outcomes', 'Overall Score, Productivity, Quality of Hire and 1st-Year Attrition each show whether they are improving.'],
+  ['Productivity over 90 days', 'Show growth from Week 1 to Day 90, aiming for about 80 by Day 90.'],
+  ['Where Delays Happen', 'Split into real process steps, starting from the data that exists today, with a background check drill-down.'],
+  ['Workday and ServiceNow', 'Tasks with personal data stay in Workday for good; ServiceNow is the front door, with deep links (live now). If PEX work moves into ServiceNow, its SLA data moves too, so each data point gets checked then.'],
+], ['24%', '']))}
+${sheet('Open Questions', table(['Item', 'Owner', 'Detail'], [
+  ['Overall Score and bucket definitions', 'Martina, with Janine', 'Which questions feed each, and how they are weighted. Proposed questions are on the Measures sheet.'],
+  ['Productivity at Day 30', 'Kelly', 'The final survey asks about productivity only at Day 90 (NH90_06). Asking it at Day 30 too would show true growth.'],
+  ['Background check detail', 'Janine', 'Sharing what Workday shows recruiters and a First Advantage report (Donna, HR Tech Ops), to see what detail exists.'],
+  ['Sign-off for adopted PEX measures', 'Janine', 'Likely Pete.'],
+  ['Who owns start dates', 'Kwabena', 'Probably not PEX. Likely Workday, so in Helix and joinable to the Employee 360 model.'],
+  ['Right to work and payroll data', 'Kwabena', 'No source identified yet for the Day 3 and Day 5 checkpoints.'],
+  ['Equipment data', 'Melat', 'Power BI source, update cadence, backup owner, and whether it can move into Helix. Also which denominator: 586 of 601 with a delivery date (97.5%) or 586 of 604 requests (97.0%).'],
+  ['Quality of Hire', 'Martina', 'Confirm the existing Tableau measure is built on HM90_02.'],
+  ['Region names', 'Martina', 'HAM uses NA, EU, AP, LATAM. PEX CSAT uses AMER, EMEA, APAC. Needs one hierarchy across sources.'],
+  ['Targets', 'Janine', 'Set: Laptop by Day 1 (98%), PEX goals for TET (90%) and QA (98%). Examples so far: Productivity 80, Meeting Expectations 95% (process tree). Others open.'],
+  ['AI deflection', 'Kwabena', 'How PEX will measure Sidekick deflection.'],
+], ['22%', '13%', '']))}
+${sheet('From the PEX Walkthrough (Nov 26)', table(['Item', 'Status', 'Detail'], [
+  ['QA, cases per new hire, chat-to-case, CSAT, response rate', 'Confirmed', 'Already PEX metrics, in Helix.'],
+  ['ServiceNow and Workday', 'Confirmed', 'Both already flow into Helix. ServiceNow holds cases and chats; Workday holds people data and dates.'],
+  ['Start Date Held by region', 'Confirmed, if the data exists', 'Likely Workday. Joins to the Employee 360 model for region and other cuts. Owner still to confirm.'],
+  ['TET (cases resolved within SLA)', 'Adopted Dec 10', 'A top PEX leadership metric. On the Executive View and PEX Detail.'],
+  ['On time by step (Where Delays Happen)', 'Adopted Dec 10', 'Now built on the process tree\'s checkpoints, so it isn\'t limited to case data.'],
+  ['Self-service = AI deflection (Sidekick)', 'Adopted Dec 10', 'PEX is still defining it.'],
+], ['30%', '16%', '']))}
+${sheet('Design Choices', table(['Choice', 'Why'], [
   ['Reads top-down: outcomes, new hire, then managers and PEX', 'The 35,000 ft view first, then detail.'],
-  ['Equipment sits in New Hire Success', 'Getting a laptop on Day 1 is part of the new hire\'s experience, alongside the survey buckets.'],
-  ['One Overall Onboarding Score', 'Built from the new-hire survey buckets, so there is one headline number instead of two overlapping ones.'],
-  ['No exit survey', 'Offboarding is outside what this program controls.'],
-  ['First 90 Days trend', 'Shows whether sentiment tracks up or down across Week 1, Day 30 and Day 90, without assuming a dip.'],
+  ['Equipment sits in New Hire Success', 'Getting a laptop on Day 1 is part of the new hire\'s experience.'],
+  ['One Overall Onboarding Score', 'One headline number. Proposed: the anchor question asked the same way at Day 30 and Day 90, so it trends cleanly.'],
   ['PEX measures start at offer accepted', 'Earlier steps (job requisition, offer letter) are outside the program.'],
-  ['PEX tiles match PEX leadership metrics', 'Volume, QA, CSAT and TET (cases resolved within SLA), so PEX and this dashboard agree. Suggested by PEX workforce insights (Nov 26); needs approval.'],
-  ['Data status shown as a colored bar on each tile', 'A bar plus a legend reads as data status, not performance.'],
-  ['Everything filters by region and function', 'Same filters on every sheet.'],
-  ['Start Cohort and Talent Type filters', 'New hires grouped by start month or quarter; executive vs emerging talent from job level 2.'],
-  ['Phase on every tile', 'Phase 1 is possible by March (Glint via Helix, Workday, existing content). TBC needs a path into Helix. Later waits on data not captured yet.'],
+  ['PEX tiles match PEX leadership metrics', 'Volume, QA, CSAT and TET, so PEX and this dashboard agree.'],
+  ['Data status shown as a colored bar', 'A bar plus a legend reads as data status, not performance.'],
   ['Tool-agnostic', 'Drawn in Tableau style, but the measures and layout work in Tableau, Looker or Power BI.'],
 ], ['32%', '']))}
-${sheet('Open Questions', table(['Item', 'Detail'], [
-  ['Laptop by Day 1 denominator', '586 of 601 with a delivery date = 97.5%. 586 of 604 requests = 97.0%.'],
-  ['Region names', 'HAM uses NA, EU, AP, LATAM. PEX CSAT uses AMER, EMEA, APAC. Needs one region, country, work location hierarchy across sources.'],
-  ['Targets', 'Set: Laptop by Day 1 (98%) and PEX\'s standard goals for cases in SLA (TET, 90%) and Onboarding QA (98%). All others open.'],
-  ['Overall Onboarding Score', 'Which 8 or 9 questions, and how are they weighted?'],
-  ['Start Date Held', 'Probably not PEX\'s: PEX doesn\'t set start dates. Kwabena is checking with the PEX onboarding team. Likely Workday, so in Helix and joinable to the Employee 360 model.'],
-  ['PEX Operations data', 'Helix doesn\'t usually hold operational data. A daily Workday refresh into Helix may be enough. Kwabena is looking into it.'],
-  ['Workday or ServiceNow', 'After the portal revamp, which data lives where? Both already integrate into Helix.'],
-  ['AI deflection', 'How PEX will measure Sidekick deflection is still being worked out.'],
-  ['Start Cohort', 'Default to month or quarter?'],
-  ['Equipment', 'Power BI source, update cadence and backup owner.'],
-], ['32%', '']))}
-${sheet('From the PEX Walkthrough (Nov 26)', table(['Item', 'Status', 'Detail'], [
-  ['Onboarding QA (critical and overall)', 'Confirmed', 'Already a PEX metric. In Helix.'],
-  ['Cases per new hire, case volume', 'Confirmed', 'Easy to get from ServiceNow case data in Helix.'],
-  ['Chat-to-case, CSAT, response rate', 'Confirmed', 'Already exist. In Helix.'],
-  ['ServiceNow and Workday', 'Confirmed', 'Both already integrate into Helix. ServiceNow holds cases and chats; Workday holds people data and dates.'],
-  ['Start Date Held by region', 'Confirmed, if the data exists', 'Likely Workday, so in Helix. Joins to the Employee 360 model for region and other cuts. Owner still to confirm.'],
-  ['PEX Operations data', 'Open', 'Helix doesn\'t usually hold operational data. A daily Workday refresh may be enough. Kwabena is checking.'],
-  ['Add TET (cases resolved within SLA)', 'Suggested, needs approval', 'A top PEX leadership metric. Shown on the Executive View and PEX Detail.'],
-  ['Use TET for Where Delays Happen', 'Suggested, needs approval', 'Only for steps PEX owns, starting with its part of background checks.'],
-  ['Self-service = AI deflection (Sidekick)', 'Suggested, needs approval', 'How often AI answers stop a case being opened. PEX is still defining it.'],
-], ['30%', '18%', '']))}
 ${sheet('Build Notes', table(['Sheet', 'Build'], [
   ['KPI tiles', 'One Text sheet per tile in a horizontal container per group. Status bar: a narrow bar sheet colored by ' + dim('Data Status') + '.'],
-  ['Sparkline', 'Line sheet with axes and headers hidden, on the Overall Onboarding Score tile.'],
+  ['Outcome trends', 'A line sheet per tile with axes hidden: ' + dim('MONTH(Date)') + ' x the tile measure. Granularity follows the Timeline parameter. Productivity adds a reference line at the target.'],
   ['Map', 'Filled map: Detail ' + dim('Country') + ', Color ' + dim('Region') + '. Region labels from a second map layer (dual axis) at region centroids.'],
   ['New Hires by Month', 'Line: ' + dim('MONTH(Start Date)') + ' x ' + mea('CNTD(Hire ID)') + '.'],
+  ['Work Arrangement', 'Bar: ' + dim('Remote Type') + ' x ' + mea('% of Total CNTD(Hire ID)') + '.'],
   ['First 90 Days', 'Line: Columns ' + dim('Survey Wave') + ', Rows ' + mea('% Favorable') + ', Color ' + dim('Bucket') + '.'],
-  ['Filters', 'Region, country, function, work location, talent type (job level 2), start cohort, period, remote / on-site. Apply to all sheets. Persona: Regular, NTC, Exec. Interns and apprentices are out of MVP.'],
-], ['32%', '']))}
-${sheet('Other Views (Drafted as Sheets in This Workbook)', table(['View', 'Audience', 'Refresh', 'Contents'], [
-  ['PEX Detail', 'Leaders, PEX leads', 'Monthly', 'Drill-down from the Executive View: cases in SLA (TET), QA, cases per new hire, start date held (owner TBC), where delays happen, self-service, satisfaction, workload, future support-tier measures.'],
-  ['PEX Operations', 'PEX coordinators', 'Daily', 'New hires starting soon with status and flags; pre-Day 1 task status; stuck items by owner; nudges; open escalations (Day 1-90).'],
-  ['My New Hires (HM)', 'Hiring managers', 'Daily', 'Readiness score; progress grid per hire (equipment, access, badge, buddy, Day 1 meeting); my to-do list; countdown to Day 1.'],
-], ['16%', '16%', '14%', '']))}
+  ['Productivity', 'Line: Columns ' + dim('Survey Wave') + ', Rows ' + mea('% Favorable') + ', for NHW1_03, NH30_05 and NH90_06, with HM90_03 as a second series. Reference line at 80.'],
+  ['Filters', 'Region, country, function, work location, talent type (job level 2) and remote / on-site, plus a Timeline parameter (month, quarter, year to date). Apply to all sheets. Interns and apprentices are out of MVP.'],
+], ['22%', '']))}
+${sheet('Other Views', table(['View', 'Where', 'Audience', 'Status'], [
+  ['PEX Detail', 'Tableau, this workbook', 'Onboarding leaders, PEX leads', 'Second priority, after the Executive View. Monthly.'],
+  ['PEX Operations', 'ServiceNow report (later)', 'PEX coordinators', 'Requirements only. Fits the PEX coordinator portal\'s caseload and work queues.'],
+  ['My New Hires', 'Removed', 'Hiring managers', 'Served through Sidekick instead.'],
+], ['14%', '20%', '20%', '']))}
 <div style="height:14px"></div>`;
 })();
 
 </script>
 <script>
-/* Extra sheets: PEX Detail, PEX Operations, My New Hires (hiring manager).
-   All values are samples. PEX Detail measures mostly exist and flow into Helix (Phase 1).
-   Operations and My New Hires depend on the new portal and a daily Workday refresh (TBC).
-   Kit: ../design-package. */
+/* Extra sheets: PEX Detail (Tableau, second priority) and PEX Operations (future ServiceNow report).
+   All values are samples except the laptop actual. PEX Detail measures mostly exist in Helix (Phase 1).
+   Where Delays Happen follows the onboarding process tree's checkpoints. Kit: ../design-package. */
 (function () {
   'use strict';
-  const V = window.TabViz, UI = window.ONBD_UI;
+  const D = window.ONBD, V = window.TabViz, UI = window.ONBD_UI;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tip = rows => `data-tip="${esc(JSON.stringify(rows))}"`;
   const T = (name, value, target, status, note, extra = {}) => Object.assign({ name, value, target, status, note, kind: 'sample', phase: 'ns', src: extra.src || 'ServiceNow / Workday', type: extra.type || 'Measure' }, extra);
   const tiles = (sel, list) => { $(sel).innerHTML = list.map(UI.tileHtml).join(''); };
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'];
+  const pct = v => (v * 100).toFixed(v * 100 % 1 ? 1 : 0) + '%';
 
   /* ======================= PEX Detail ======================= */
   tiles('#pexTiles', [
-    T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', sug: 'Suggested by PEX workforce insights (Nov 26). Needs approval before build.' }),
+    T('Cases in SLA (TET)', '88%', 'Goal 90%', 'g', 'Onboarding cases resolved within the total elapsed time PEX promises.', { phase: 'p1', src: 'ServiceNow via Helix', type: 'Measure %, KPI vs goal', adopted: true }),
     T('Onboarding QA (Critical)', '94%', 'Goal 98%', 'g', 'Audited onboarding transactions with no critical error. Already a PEX metric.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),
     T('Onboarding QA (Overall)', '89%', 'Goal 98%', 'g', 'Covers the rest of the QA form. Stricter than critical.', { phase: 'p1', src: 'PEX QA via Helix', type: 'Measure %, KPI vs goal' }),
     T('Cases per New Hire', '1.3', 'Lower is better', 'g', 'Onboarding cases from new hires and their managers, divided by new hires that month.', { phase: 'p1', src: 'ServiceNow + Workday via Helix', type: 'Ratio, KPI + trend' }),
-    T('Start Date Held', '86%', 'Goal 90%', 'a', 'Hire date on or before the original date. Probably not owned by PEX; owner to confirm. Likely Workday, so in Helix.', { phase: 'tbc', src: 'Workday via Helix (owner TBC)', type: 'Measure %, KPI vs goal' }),
+    T('Start Date Held', '86%', 'Goal 90%', 'a', 'Started on the confirmed date. Probably not owned by PEX; owner to confirm. Likely Workday, so in Helix.', { phase: 'tbc', src: 'Workday via Helix (owner TBC)', type: 'Measure %, KPI vs goal' }),
     T('Days Shifted', '4.2', 'avg days, when changed', 'a', 'Average days a start date moved, for hires whose date changed. Same owner question as Start Date Held.', { phase: 'tbc', src: 'Workday via Helix (owner TBC)', type: 'Measure, days' }),
   ]);
-  V.hbar('#pexSteps', { dim: 'Step', measure: '% in SLA (TET)', format: 'pct', max: 1, refLine: .9, refLabel: ' ', rowHeight: 34,
-    data: [{ label: 'Background check', value: .93 }, { label: 'Other onboarding cases', value: .88 }], sort: false });
-  V.hbar('#pexRegion', { dim: 'Region', measure: 'Start date held', format: 'pct', max: 1, refLine: .9, refLabel: ' ', rowHeight: 28, colorBy: 'none', color: '#76B7B2',
-    data: [{ label: 'AMER', value: .84 }, { label: 'EMEA', value: .88 }, { label: 'APAC', value: .87 }], sort: false });
+
+  /* Where Delays Happen: a text table with a bar in each row (Tableau "bar in a table"), colored left bar = data status */
+  $('#pexSteps').innerHTML = `<table class="steps-t"><thead><tr><th></th><th class="l">Step</th><th class="l">Owner</th><th class="l">Due</th><th class="l">% On Time</th></tr></thead><tbody>` +
+    D.steps.map(s => `<tr class="mark" ${tip([['Step', s.step], ['Owner', s.owner], ['Due', s.when], ['On time', pct(s.on) + (s.kind === 'real' ? ' (actual)' : ' (sample)')], ['Data Status', UI.ST_LONG[s.st]], ['Source', s.src], ['Note', s.note]])}>` +
+      `<td class="sb" style="background:${UI.ST[s.st].color}"></td><td class="l">${esc(s.step)}</td><td class="l o">${esc(s.owner)}</td><td class="l o">${esc(s.when)}</td>` +
+      `<td class="bc"><div class="bt"><i style="width:${s.on * 100}%;${s.kind === 'real' ? 'background:#4E79A7' : ''}"></i><b></b></div><span${s.kind === 'real' ? ' class="act"' : ''}>${pct(s.on)}</span></td></tr>`).join('') +
+    `</tbody></table>`;
+  $('#pexStepsLegend').innerHTML = V.legend({ title: 'Data Status', items: ['g', 'a', 'r'].map(k => UI.ST[k].label), colors: ['g', 'a', 'r'].map(k => UI.ST[k].color), inline: true });
+
+  /* Background check drill-down: stages from the process tree, pending Janine's reports */
+  const oRow = (st, name, val, rows) => `<div class="o-row" style="--st:${UI.ST[st].color}" ${tip(rows)}><span class="o-name">${name}</span><span class="o-val">${val}</span></div>`;
+  $('#bgcHead').innerHTML = oRow('g', 'Background check cases closed in SLA (TET)', '<b>93%</b> goal 90%', [['Measure', 'Background check cases closed in SLA'], ['Value', '93% (sample)'], ['Data Status', UI.ST_LONG.g], ['Source', 'ServiceNow via Helix'], ['Note', 'PEX\'s part of the background check. The drill-down shows where the rest wait.']]);
+  V.hbar('#bgcStages', { dim: 'Stage', measure: 'Median days (sample)', format: 'days', rowHeight: 32, max: 18, sort: false, color: '#A0CBE8',
+    data: D.bgcStages.map(s => ({ label: s.label, value: s.value, extra: [['Note', s.note]] })) });
+  $('#bgcFlags').innerHTML =
+    oRow('a', 'Part 1 not clear by the Wednesday before start, so the start date moved', '<b>5%</b> of starts', [['Measure', 'Starts moved for a late background check'], ['Value', '5% (sample)'], ['Data Status', UI.ST_LONG.a], ['Source', 'Workday background check integration + start date change'], ['Note', 'From the process tree: not clear by Wednesday means the target date moves.']]) +
+    oRow('a', 'Part 2 still open at Day 30', '<b>4%</b> of new hires', [['Measure', 'Part 2 open at Day 30'], ['Value', '4% (sample)'], ['Data Status', UI.ST_LONG.a], ['Source', 'Workday background check integration'], ['Note', 'Education and employment checks are due by Day 30.']]);
+
   tiles('#pexSelf', [
     T('HR-Raised %', '1.4%', 'Goal 2% or less', 'a', 'Onboarding cases HR opened on someone\'s behalf. High means people aren\'t self-serving.', { type: 'Measure %' }),
     T('Chat-to-Case Conversion', '24%', 'Lower is better', 'a', 'Onboarding chats that had to become a case.', { phase: 'p1', type: 'Measure %' }),
@@ -2216,37 +2336,38 @@ ${sheet('Other Views (Drafted as Sheets in This Workbook)', table(['View', 'Audi
     T('Survey Response Rate', '7%', 'Goal 5%', 'a', 'Few people answer case surveys, so new-hire sentiment comes from Glint on the Executive View.', { phase: 'p1', type: 'Measure %' }),
   ]);
   $('#pexLoadLegend').innerHTML = V.legend({ title: 'Cases', items: ['Received', 'Closed'], colors: ['#4E79A7', '#BAB0AC'], inline: true });
-  V.line('#pexLoad', { x: months, xField: 'Month', dim: 'Cases', measure: 'Onboarding cases (sample)', format: 'int', height: 270, markers: true, zero: false,
+  V.line('#pexLoad', { x: D.months, xField: 'Month', dim: 'Cases', measure: 'Onboarding cases (sample)', format: 'int', height: 168, markers: true, zero: false,
     series: [{ name: 'Received', values: [210, 190, 240, 255, 280, 310, 260, 235, 270], color: '#4E79A7' }, { name: 'Closed', values: [195, 200, 225, 250, 265, 300, 270, 230, 255], color: '#BAB0AC', dashed: true }] });
   $('#pexFuture').innerHTML = [
-    ['Tier 0: AI Deflection <span class="t-ph sug" style="float:none;margin-left:4px">Suggested</span>', 'Questions Sidekick or myHR answers so no case is opened. PEX is still defining this; needs approval'],
+    ['Tier 0: AI Deflection <span class="t-ph sug" style="float:none;margin-left:4px">Adopted</span>', 'Questions Sidekick or myHR answers so no case is opened. PEX is still defining this'],
     ['Tier 1: Resolved by PEX', 'Cases the PEX team resolves in the system, and how fast'],
     ['Escalated to Tier 2', 'Share of cases that need the next level of support'],
-    ['Clean Start Rate', 'Start date held, no critical QA error and laptop by Day 1, all for the same new hire'],
+    ['Clean Start Rate', 'Started on the confirmed date, no critical QA error and laptop by Day 1, all for the same new hire'],
     ['Pre-Day 1 Tasks On Time', 'Portal tasks done by their due date, for new hires, managers and PEX'],
   ].map(([t, d]) => `<div class="fut"><b>${t}</b>${d}</div>`).join('');
 
-  /* ======================= PEX Operations ======================= */
+  /* ======================= PEX Operations (future ServiceNow report) ======================= */
+  const OPS = 'ServiceNow PEX portal (future)';
   tiles('#opsTiles', [
-    T('Starting in Next 14 Days', '46', 'new hires', 'a', 'New hires with a start date in the next 14 days.', { phase: 'tbc', src: 'Workday (daily refresh into Helix)' }),
-    T('On Track', '34', '74%', 'a', 'All tasks due so far are done.', { phase: 'tbc', src: 'Workday daily refresh (Kwabena checking)' }),
-    T('At Risk', '8', 'need a nudge', 'a', 'A task is due within 3 days and not started.', { phase: 'tbc', src: 'Workday daily refresh (Kwabena checking)' }),
-    T('Stuck Items', '5', 'no progress 3+ days', 'a', 'Items that haven\'t moved for 3 or more days.', { phase: 'tbc', src: 'Workday daily refresh (Kwabena checking)' }),
-    T('Open Escalations', '3', 'Day 1 to 90', 'a', 'New joiners flagged for follow-up in their first 90 days.', { phase: 'tbc', src: 'Workday daily refresh (Kwabena checking)' }),
+    T('Starting in Next 14 Days', '46', 'new hires', 'a', 'New hires with a start date in the next 14 days.', { src: OPS }),
+    T('On Track', '34', '74%', 'a', 'All tasks due so far are done.', { src: OPS }),
+    T('At Risk', '8', 'need action', 'a', 'Starting within a week with a high-severity item open (the PEX portal\'s definition).', { src: OPS }),
+    T('Stuck Items', '5', 'no progress 3+ days', 'a', 'Items that haven\'t moved for 3 or more days.', { src: OPS }),
+    T('Open Escalations', '3', 'Day 1 to 90', 'a', 'New joiners flagged for follow-up in their first 90 days.', { src: OPS }),
   ]);
   const hires = [
     ['NH-10482', 'Nov 10', 5, 'AMER', 'Professional', '11 / 12', 'ok', 'Sent', ''],
-    ['NH-10477', 'Nov 10', 5, 'EMEA', 'Emerging talent', '9 / 12', 'risk', 'Day -3', 'Not co-located'],
+    ['NH-10477', 'Nov 10', 5, 'EMEA', 'Emerging talent', '9 / 12', 'risk', 'Day -3', 'No Day 1 host'],
     ['NH-10491', 'Nov 12', 7, 'APAC', 'Professional', '7 / 12', 'stuck', 'Day -3', 'Right to work pending'],
-    ['NH-10503', 'Nov 13', 8, 'AMER', 'Executive', '10 / 12', 'ok', 'Sent', 'Date changed (+7 days)'],
-    ['NH-10488', 'Nov 14', 9, 'EMEA', 'Professional', '8 / 12', 'risk', 'Day -7', ''],
+    ['NH-10503', 'Nov 13', 8, 'AMER', 'Executive', '10 / 12', 'ok', 'Sent', 'Start date moved (+7 days)'],
+    ['NH-10488', 'Nov 14', 9, 'EMEA', 'Professional', '8 / 12', 'risk', 'Day -7', 'No buddy named'],
     ['NH-10512', 'Nov 17', 12, 'AMER', 'Professional', '6 / 12', 'ok', 'Day -7', ''],
     ['NH-10509', 'Nov 17', 12, 'APAC', 'Emerging talent', '5 / 12', 'ok', 'Day -7', ''],
-    ['NH-10515', 'Nov 17', 12, 'EMEA', 'Professional', '3 / 12', 'stuck', 'Day -7', 'Equipment not ordered'],
-    ['NH-10521', 'Nov 18', 13, 'AMER', 'Professional', '5 / 12', 'ok', 'Day -7', 'Not co-located'],
+    ['NH-10515', 'Nov 17', 12, 'EMEA', 'Professional', '3 / 12', 'stuck', 'Day -7', 'Laptop not ordered'],
+    ['NH-10521', 'Nov 18', 13, 'AMER', 'Professional', '5 / 12', 'ok', 'Day -7', 'Blocked on another team'],
     ['NH-10524', 'Nov 19', 14, 'APAC', 'Professional', '4 / 12', 'ok', 'Day -7', ''],
     ['NH-10527', 'Nov 19', 14, 'EMEA', 'Executive', '6 / 12', 'ok', 'Day -7', ''],
-    ['NH-10530', 'Nov 19', 14, 'AMER', 'Professional', '2 / 12', 'risk', 'Day -7', 'Date changed (+14 days)'],
+    ['NH-10530', 'Nov 19', 14, 'AMER', 'Professional', '2 / 12', 'risk', 'Day -7', 'Start date moved (+14 days)'],
   ];
   const stLabel = { ok: 'On track', risk: 'At risk', stuck: 'Stuck' };
   $('#opsList').innerHTML = `<table class="tab-xtab ops-t"><thead><tr><th class="l">New Hire</th><th class="l">Start</th><th>Days to Start</th><th class="l">Region</th><th class="l">Talent Type</th><th>Tasks Done</th><th class="l">Status</th><th class="l">Next Nudge</th><th class="l">Flags</th></tr></thead><tbody>` +
@@ -2270,46 +2391,6 @@ ${sheet('Other Views (Drafted as Sheets in This Workbook)', table(['View', 'Audi
   $('#opsEsc').innerHTML = `<table class="tab-xtab ops-t"><thead><tr><th class="l">New Hire</th><th class="l">Day</th><th class="l">Reason</th><th class="l">Owner</th></tr></thead><tbody>` +
     [['NH-10233', 'Day 12', 'No system access yet', 'IT'], ['NH-10198', 'Day 31', 'No manager 1:1 yet', 'Hiring manager'], ['NH-10251', 'Day 6', 'Payroll setup missing', 'PEX']]
       .map(r => `<tr class="mark" ${tip([['New Hire', r[0]], ['Day', r[1]], ['Reason', r[2]], ['Owner', r[3]]])}><td class="l">${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td><td class="l">${r[3]}</td></tr>`).join('') + `</tbody></table>`;
-
-  /* ======================= My New Hires (hiring manager) ======================= */
-  tiles('#hmTiles', [
-    T('My Hires Starting', '4', 'next 60 days', 'a', 'Hires where you are the hiring manager.', { src: 'Workday' }),
-    T('Readiness Score', '78', '/ 100', 'a', 'How ready your hires are for Day 1, from completed pre-Day 1 steps.', { type: 'Score 0-100' }),
-    T('My Tasks Due This Week', '3', 'tasks', 'a', 'Tasks assigned to you in the portal.'),
-    T('Overdue', '1', 'task', 'r', 'Past its due date.'),
-    T('Day 1 Meetings Booked', '3 of 4', '', 'a', 'Day 1 meeting with your new hire on the calendar.', { src: 'Portal / Outlook (proposed)' }),
-  ]);
-  const steps = ['Offer accepted', 'Background check', 'Equipment', 'Accounts & access', 'Badge', 'Buddy assigned', 'Day 1 meeting booked', 'Pre-Day 1 tasks'];
-  const lab = { done: 'Done', prog: 'In progress', not: 'Not started', late: 'Overdue', na: 'n/a' };
-  const owner = ['Recruiting', 'PEX', 'IT', 'IT', 'Security', 'You', 'You', 'New hire'];
-  const grid = [
-    ['Data Center Technician', 'Nov 17', ['done', 'done', 'done', 'prog', 'prog', 'done', 'done', 'prog']],
-    ['Network Engineer', 'Nov 24', ['done', 'done', 'prog', 'not', 'not', 'late', 'done', 'prog']],
-    ['Account Executive', 'Dec 1', ['done', 'prog', 'not', 'not', 'not', 'not', 'done', 'not']],
-    ['Analyst (remote)', 'Dec 8', ['done', 'prog', 'not', 'not', 'na', 'not', 'not', 'not']],
-  ];
-  $('#hmGrid').innerHTML = `<table class="grid-t"><thead><tr><th class="l">New hire (start)</th>${steps.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>` +
-    grid.map(([role, start, cells]) => `<tr><td class="l">${role}<br><span style="color:#898989;font-size:11px">Starts ${start}</span></td>` +
-      cells.map((c, i) => `<td class="c c-${c} mark" ${tip([['New hire', role], ['Step', steps[i]], ['Status', lab[c]], ['Owner', owner[i]]])}>${lab[c]}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
-  $('#hmGridLegend').innerHTML = V.legend({ title: 'Status', items: ['Done', 'In progress', 'Not started', 'Overdue'], colors: ['#59A14F', '#A0CBE8', '#EBEBEB', '#E15759'], inline: true });
-  $('#hmTodo').innerHTML = '<div class="todo">' + [
-    ['Assign a buddy', 'Network Engineer', 'Due Nov 3', true],
-    ['Confirm equipment request', 'Account Executive', 'Due Nov 14', false],
-    ['Share 30-60-90 plan', 'Data Center Technician', 'Due Nov 17', false],
-    ['Book Day 1 meeting', 'Analyst (remote)', 'Due Nov 28', false],
-    ['Introduce to the team', 'Data Center Technician', 'Day 1', false],
-  ].map(([t, who, due, late]) => `<div class="todo-i${late ? ' late' : ''}" ${tip([['Task', t], ['New hire', who], ['Due', due + (late ? ' (overdue)' : '')]])}><span>${t}</span><small>${who}</small><span class="due">${due}${late ? '<br>Overdue' : ''}</span></div>`).join('') + '</div>';
-  const gs = ['On track', 'At risk'];
-  V.palettes.categorical._hmg = ['#4E79A7', '#F28E2B'].concat(V.palettes.categorical['Tableau 10'].slice(2));
-  $('#hmGanttLegend').innerHTML = V.legend({ title: 'Readiness', items: gs, colors: ['#4E79A7', '#F28E2B'], inline: true });
-  V.gantt('#hmGantt', { palette: '_hmg', statuses: gs, dim: 'New hire', colorField: 'Readiness', min: -28, max: 35, tickStep: 7, today: 0, todayLabel: ' ',
-    tickFormat: t => t === 0 ? 'Today' : (t > 0 ? '+' : '') + t + 'd', unit: ' days',
-    tasks: [
-      { label: 'Data Center Technician', start: -20, dur: 32, status: 'On track' },
-      { label: 'Network Engineer', start: -15, dur: 34, status: 'At risk' },
-      { label: 'Account Executive', start: -6, dur: 32, status: 'On track' },
-      { label: 'Analyst (remote)', start: -2, dur: 35, status: 'At risk' },
-    ] });
 })();
 
 </script>
