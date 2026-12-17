@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding readiness tracker</title>
+<meta name="claude:search" content="A clickable mockup of a Power BI style onboarding readiness report. Pages show which new hires are cleared to start, Day 1 ready and on track in their first 30 days, plus an exceptions log, a drill-through per hire and a full tracker view. It looks like a business intelligence report with slicers, cards, bar charts, tables and page tabs. Also called a pre-hire readiness tracker or onboarding dashboard.">
+<style>
+:root{color-scheme:light;--bg:#e9ebee;--card:#fff;--ink:#1f2328;--ink2:#4b5563;--ink3:#6b7280;--line:#dfe3e8;--line2:#eef0f3;--head:#252423;--accent:#118dff;--ok:#0aac23;--act:#fbb315;--risk:#dc3c3d;--track:#aab1ba}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:64px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.top{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(16px,2vw)}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+.brand svg{width:22px;height:22px;flex:none}
+.tag{font-size:13px;font-weight:400;border:1px solid #6b6a69;border-radius:3px;padding:0 6px;color:#e1dfdd}
+.meta{color:#c8c6c4;font-size:13px;flex:1 1 280px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:#e1dfdd}
+.who select{background:#3b3a39;color:#fff;border:1px solid #6b6a69;border-radius:3px;height:36px;padding:0 8px;font-size:14px;max-width:62vw}
+main{padding:16px max(16px,2vw) 24px;max-width:1640px;margin:0 auto;display:grid;gap:12px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.ph h1{font-size:22px;font-weight:600;line-height:1.2}
+.ph p{color:var(--ink2);font-size:15px}
+.back{border:0;background:none;color:#0b63c4;cursor:pointer;padding:6px 0;font-size:14px}
+.slicers{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.sl{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink2)}
+.sl select,.sl input{background:#fff;border:1px solid #c5cbd3;border-radius:3px;height:38px;padding:0 10px;font-size:14px;min-width:150px;max-width:100%}
+.sl input{min-width:200px}
+.chipbtn{height:38px;border:1px dashed #9aa3ad;border-radius:3px;background:#fff;padding:0 12px;cursor:pointer;color:var(--ink2)}
+.v{background:var(--card);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);padding:12px 14px}
+.v h2{font-size:14px;font-weight:600;margin-bottom:8px}
+.v h2+.sub{margin:-6px 0 8px}
+.sub{color:var(--ink3);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{text-align:left;border:0;cursor:pointer;display:block;width:100%}
+.card .num{font-size:30px;font-weight:600;line-height:1.15}
+.card .lab{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;margin-top:2px}
+.card .lab svg{width:15px;height:15px;flex:none}
+.card[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+.card.static{cursor:default}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:980px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px;font-size:13px;color:var(--ink2)}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:14px;height:14px}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;align-items:center;gap:10px;font-size:13px}
+.blab{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{display:flex;gap:2px;height:22px;min-width:24px}
+.seg{border:0;padding:0 0 0 6px;height:100%;display:flex;align-items:center;font-size:13px;font-weight:600;cursor:pointer;color:#fff;overflow:visible;white-space:nowrap}
+.seg:last-child{border-radius:0 4px 4px 0}
+.seg.ok{background:var(--ok)}.seg.track{background:var(--track);color:#1f2328}.seg.act{background:var(--act);color:#0b0b0b}.seg.risk{background:var(--risk)}
+.seg.one{background:var(--accent);padding:0}
+.seg[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1f2328}
+.btot{color:var(--ink2);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;background:#f3f4f6;border-bottom:1px solid #d5dae0;padding:8px 9px;white-space:nowrap;vertical-align:bottom}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--accent)}
+th .ar{color:var(--ink3);font-size:12px;margin-left:3px}
+td{border-bottom:1px solid var(--line2);padding:7px 9px;vertical-align:top}
+tbody tr.click{cursor:pointer}
+tbody tr:hover{background:#f4f8fd}
+td b{font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.st svg{width:15px;height:15px;flex:none}
+.st.risk>span{color:#b42318;font-weight:600}.st.act>span{color:#7a5200;font-weight:600}.st.track>span{color:var(--ink2)}.st.na>span{color:#8a9099}
+.wt{display:flex;gap:8px;align-items:flex-start;min-width:200px}
+.wt svg{width:15px;height:15px;flex:none;margin-top:2px}
+.cell2 .sub{display:block;white-space:nowrap}
+.nw{white-space:nowrap}
+.band th{background:#e7ebf0;color:var(--ink2);font-weight:600;border-bottom:0}
+.band th.new{background:#d6e8ff;color:#0b4a8f}
+.full td,.full th{white-space:nowrap}
+.full th:first-child,.full td:first-child{position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 0 var(--line)}
+.full thead th:first-child{background:#f3f4f6}
+.full .band th:first-child{background:#e7ebf0}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 24px}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:22px;margin:0 0 2px}
+.hero p{color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 16px;margin:0}
+.facts dt{font-size:13px;color:var(--ink3)}
+.facts dd{margin:0;font-weight:600}
+.contact{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:8px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile .k{font-size:13px;color:var(--ink2)}
+.tile .val{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;margin-top:4px}
+.tile .val svg{width:20px;height:20px;flex:none}
+.tile .sub{margin-top:2px}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line2)}
+.items li:first-child{border-top:0}
+.items li>svg{width:16px;height:16px;margin-top:2px}
+.r1{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.r1 .due{color:var(--ink2);white-space:nowrap}
+.items li.risk .due{color:#b42318;font-weight:600}.items li.act .due{color:#7a5200;font-weight:600}
+.items li.na{color:#8a9099}
+.how .items li{grid-template-columns:minmax(0,1fr)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.act{background:var(--act)}.dot.risk{background:var(--risk)}.dot.track{background:var(--track)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.kv dt{white-space:nowrap}
+.kv dd{margin:0;color:var(--ink2)}
+ul.plain{margin:0;padding-left:18px;color:var(--ink2)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#f3f2f1;border-top:1px solid #d2d0ce;display:flex;overflow-x:auto;padding:0 max(8px,1vw);z-index:5}
+.tabs button{border:0;background:none;padding:0 16px;height:46px;color:#323130;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;flex:none}
+.tabs button:hover{background:#e8e6e4}
+.tabs button[aria-current=page]{background:#fff;font-weight:600;border-bottom-color:var(--accent)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#1f2328;color:#fff;font-size:13px;padding:6px 9px;border-radius:4px;max-width:260px}
+.empty{padding:16px 0;color:var(--ink3)}
+@media(max-width:600px){.brow{grid-template-columns:104px minmax(0,1fr) 26px}.sl select,.sl input{min-width:0;width:100%}.sl{flex:1 1 140px}.ph h1{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="11" width="4" height="9" rx="1" fill="#fff"/><rect x="9" y="6" width="4" height="14" rx="1" fill="#fff" opacity=".85"/><rect x="16" y="2" width="4" height="18" rx="1" fill="#fff" opacity=".7"/></svg>Onboarding readiness <span class="tag">Mockup</span></div>
+  <div class="meta" id="meta">General hires · Made-up data</div>
+  <label class="who" for="who">View as <select id="who"></select></label>
+</header>
+<main id="main"><p>Loading the report…</p></main>
+<nav class="tabs" id="tabs" aria-label="Report pages"></nav>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const ITEM = Object.fromEntries(D.items.map(i => [i.code, i]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WDAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const TODAY = D.asOf;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return isoOf(d); };
+const day = (s, yr) => { if (!s) return ''; const d = pd(s); return `${WDAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}${yr ? ' ' + d.getFullYear() : ''}`; };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+
+const LEVEL = {'Done':'ok','Clear to start':'ok','Ready':'ok','Open':'track','On track':'track','Before start':'na','Needs action':'act','Action required':'act','Overdue':'risk','Issue':'risk','At risk':'risk','Not needed':'na','Nothing open':'na','In a system':'ok','Partly':'act','Manual today':'risk','Calculated':'track'};
+const ICON = {
+  ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#0aac23"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  track: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.9" fill="none" stroke="#8a929c" stroke-width="2.2"/></svg>',
+  act: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fbb315"/><path d="M8 4.3v4.4" stroke="#1f2328" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="#1f2328"/></svg>',
+  risk: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .7 15.3 8 8 15.3.7 8z" fill="#dc3c3d"/><path d="M8 4.6v4.1" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="11.2" r="1.1" fill="#fff"/></svg>',
+  na: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 8h7" stroke="#a3aab3" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const SEV = {risk: 0, act: 1, track: 2, ok: 3, na: 4};
+const lv = s => LEVEL[s] || 'na';
+const pill = s => s ? `<span class="st ${lv(s)}">${ICON[lv(s)]}<span>${esc(s)}</span></span>` : '';
+const chip = s => `<span class="chip"><i class="dot ${lv(s)}"></i>${esc(s)}</span>`;
+
+const PAGES = [
+  {id: 'soon', name: 'Starting soon'},
+  {id: 'first', name: 'First 30 days'},
+  {id: 'exc', name: 'Exceptions', pex: true},
+  {id: 'cand', name: 'Candidate'},
+  {id: 'full', name: 'Full tracker', pex: true},
+  {id: 'how', name: 'How it works'}
+];
+const S = {
+  who: 'PEX', page: 'soon', back: null, jr: null,
+  f: {
+    soon: {win: '4', region: '', rec: '', st: '', owner: '', date: ''},
+    first: {win: 'all', region: '', rec: '', st: ''},
+    exc: {st: 'Open', type: '', owner: ''},
+    full: {q: '', region: ''}
+  },
+  sort: {soon: {k: 'start', d: 1}, first: {k: 'start', d: -1}}
+};
+const isPEX = () => S.who === 'PEX';
+const hires = () => isPEX() ? D.hires : D.hires.filter(h => h.recruiter === S.who);
+const byJr = Object.fromEntries(D.hires.map(h => [h.jr, h]));
+
+// Recruiters see that a check is moving, not what it found.
+const SENS = new Set(['BGC1', 'BGC2', 'MED', 'IMM']);
+function iv(h, code) {
+  const it = h.items[code];
+  if (isPEX()) return it;
+  const v = {...it};
+  if (it.owner === 'HR and Security') v.ownerName = h.pex;
+  if (SENS.has(code)) {
+    if (it.s === 'Issue') { v.detail = 'On hold. PEX will contact you.'; v.ownerName = h.pex; }
+    else if (it.s === 'Overdue') v.detail = 'Not clear yet. PEX is chasing.';
+    else v.detail = it.s === 'Done' ? 'Done.' : it.s === 'Not needed' ? '' : 'In progress.';
+  }
+  return v;
+}
+const roleOf = h => {
+  if (!h.next) return '';
+  const r = h.items[h.next].owner;
+  return !isPEX() && r === 'HR and Security' ? 'PEX' : r;
+};
+function dueText(it, short) {
+  if (it.s === 'Not needed') return 'Not needed';
+  if (it.s === 'Done') return it.done ? `Done ${day(it.done)}` : 'Done';
+  if (it.s === 'Issue') return short ? 'Has an issue' : `Has an issue · due ${day(it.due)}`;
+  if (it.s === 'Overdue') return `Was due ${day(it.due)}`;
+  return it.due === TODAY ? 'Due today' : `Due ${day(it.due)}`;
+}
+function waitCell(h) {
+  if (!h.next) return '<span class="sub">Nothing open</span>';
+  const it = iv(h, h.next);
+  return `<div class="wt">${ICON[lv(it.s)]}<div><b>${esc(ITEM[h.next].name)}</b><span class="sub" style="display:block">${esc(it.ownerName)} · ${esc(lc(dueText(it, true)))}</span></div></div>`;
+}
+const nameCell = h => `<b>${esc(h.name)}</b><span class="sub" style="display:block">${esc(h.title)}</span>`;
+const itemCell = (h, code) => { const it = iv(h, code); return `<div class="cell2">${pill(it.s)}<span class="sub">${it.s === 'Not needed' ? '' : it.s === 'Done' ? (it.done ? day(it.done) : '') : 'Due ' + day(it.due)}</span></div>`; };
+
+function opts(list, value) {
+  return list.map(([v, l]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(l)}</option>`).join('');
+}
+function slicer(id, label, path, value, list) {
+  return `<label class="sl" for="${id}"><span>${esc(label)}</span><select id="${id}" data-f="${path}">${opts(list, value)}</select></label>`;
+}
+const regionList = [['', 'All'], ['Americas', 'Americas'], ['EMEA', 'EMEA'], ['Asia Pacific', 'Asia Pacific']];
+const recList = () => [['', 'All'], ...D.recruiters.map(r => [r, r])];
+
+const TIE = {soon: h => SEV[lv(h.t1)] * 10 + SEV[lv(h.t2)], first: h => SEV[lv(h.t3)] * 10 + SEV[lv(h.t1)]};
+function sortRows(rows, page, keys) {
+  const {k, d} = S.sort[page];
+  const f = keys[k], t = TIE[page];
+  return [...rows].sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * d || t(a) - t(b) || a.name.localeCompare(b.name); });
+}
+function th(page, key, label) {
+  if (!key) return `<th scope="col">${esc(label)}</th>`;
+  const s = S.sort[page], on = s.k === key;
+  return `<th scope="col"${on ? ` aria-sort="${s.d > 0 ? 'ascending' : 'descending'}"` : ''}><button data-sort="${page}|${key}">${esc(label)}${on ? `<span class="ar">${s.d > 0 ? '▲' : '▼'}</span>` : ''}</button></th>`;
+}
+function cards(key, active, defs) {
+  return `<div class="cards">${defs.map(c => c.val === undefined
+    ? `<div class="v card static"><div class="num">${c.n}</div><div class="lab">${c.s ? ICON[lv(c.s)] : ''}<span>${esc(c.label)}</span></div></div>`
+    : `<button class="v card" data-card="${key}" data-val="${esc(c.val)}" aria-pressed="${active === c.val && c.val !== ''}"><div class="num">${c.n}</div><div class="lab">${c.s ? ICON[lv(c.s)] : ''}<span>${esc(c.label)}</span></div></button>`).join('')}</div>`;
+}
+const clearBtn = (page, on) => on ? `<button class="chipbtn" data-clear="${page}">Clear selection</button>` : '';
+
+// ---------------------------------------------------------------- Starting soon
+const WIN = {'2': 'in the next 2 weeks', '4': 'in the next 4 weeks', '8': 'in the next 8 weeks', 'all': 'from today on'};
+function soonBase() {
+  const f = S.f.soon;
+  let r = hires().filter(h => !h.started);
+  if (f.win !== 'all') { const lim = addDays(TODAY, +f.win * 7); r = r.filter(h => h.start <= lim); }
+  if (f.region) r = r.filter(h => h.region === f.region);
+  if (f.rec) r = r.filter(h => h.recruiter === f.rec);
+  return r;
+}
+function pageSoon() {
+  const f = S.f.soon, base = soonBase();
+  const n = s => base.filter(h => h.t1 === s).length;
+  const rows = sortRows(base.filter(h => (!f.st || h.t1 === f.st) && (!f.owner || roleOf(h) === f.owner) && (!f.date || h.start === f.date)), 'soon', {
+    name: h => h.name, start: h => h.start, loc: h => h.country, rec: h => h.recruiter, pex: h => h.pex,
+    t1: h => SEV[lv(h.t1)], t2: h => SEV[lv(h.t2)], wait: h => h.next ? SEV[lv(h.items[h.next].s)] : 9
+  });
+  const order = ['At risk', 'Action required', 'On track', 'Clear to start'];
+  const dates = [...new Set(base.map(h => h.start))].sort();
+  const max = Math.max(1, ...dates.map(d => base.filter(h => h.start === d).length));
+  const byDate = dates.map(d => {
+    const hs = base.filter(h => h.start === d);
+    const segs = order.map(s => [s, hs.filter(h => h.t1 === s).length]).filter(x => x[1]);
+    return `<div class="brow"><div class="blab">${day(d)}</div><div class="bt" style="width:${hs.length / max * 100}%">${segs.map(([s, k]) => `<button class="seg ${lv(s)}" style="flex:${k}" data-seg="${d}|${esc(s)}" data-tip="${day(d)} · ${esc(s)}: ${k}" aria-label="${day(d)}, ${esc(s)}: ${k}" aria-pressed="${f.date === d && f.st === s}">${k}</button>`).join('')}</div><div class="btot">${hs.length}</div></div>`;
+  }).join('');
+  const owners = {};
+  base.forEach(h => { const r = roleOf(h); if (r) owners[r] = (owners[r] || 0) + 1; });
+  const orows = Object.entries(owners).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const omax = Math.max(1, ...orows.map(r => r[1]));
+  const byOwner = orows.map(([o, k]) => `<div class="brow"><div class="blab">${esc(o)}</div><div class="bt" style="width:${k / omax * 100}%"><button class="seg one" style="flex:1" data-owner="${esc(o)}" data-tip="${esc(o)}: ${plural(k, 'hire', 'hires')}" aria-label="${esc(o)}: ${k}" aria-pressed="${f.owner === o}"></button></div><div class="btot">${k}</div></div>`).join('');
+  const sel = f.st || f.owner || f.date;
+  return `
+  <div class="ph"><h1>Starting soon</h1><p>${plural(base.length, 'hire starts', 'hires start')} ${WIN[f.win]}. ${n('At risk')} at risk, ${n('Action required')} with action required.</p></div>
+  <div class="slicers">
+    ${slicer('s-win', 'Start date', 'soon.win', f.win, [['2', 'Next 2 weeks'], ['4', 'Next 4 weeks'], ['8', 'Next 8 weeks'], ['all', 'All upcoming']])}
+    ${slicer('s-region', 'Region', 'soon.region', f.region, regionList)}
+    ${isPEX() ? slicer('s-rec', 'Recruiter', 'soon.rec', f.rec, recList()) : ''}
+    ${clearBtn('soon', sel)}
+  </div>
+  ${cards('soon.st', f.st, [
+    {label: 'Starting', n: base.length, val: ''},
+    {label: 'Clear to start', n: n('Clear to start'), s: 'Clear to start', val: 'Clear to start'},
+    {label: 'On track', n: n('On track'), s: 'On track', val: 'On track'},
+    {label: 'Action required', n: n('Action required'), s: 'Action required', val: 'Action required'},
+    {label: 'At risk', n: n('At risk'), s: 'At risk', val: 'At risk'}])}
+  <div class="two">
+    <section class="v"><h2>Cleared to start, by start date</h2>
+      <div class="legend">${order.map(s => `<span class="k">${ICON[lv(s)]}${esc(s)}</span>`).join('')}</div>
+      <div class="bars">${byDate || '<p class="empty">No hires in this window.</p>'}</div></section>
+    <section class="v"><h2>Waiting on, by owner</h2><p class="sub">Who has the next step for each hire. Select a bar to filter.</p>
+      <div class="bars">${byOwner || '<p class="empty">Nothing open.</p>'}</div></section>
+  </div>
+  <section class="v"><h2>Hires starting ${WIN[f.win]}${sel ? ' (filtered)' : ''}</h2>
+    <div class="tw"><table><thead><tr>${th('soon', 'name', 'Candidate')}${th('soon', 'start', 'Start')}${th('soon', 'loc', 'Location')}${th('soon', 'rec', 'Recruiter')}${th('soon', 'pex', 'PEX owner')}${th('soon', 't1', 'Cleared to start')}${th('soon', 't2', 'Day 1 ready')}${th('soon', 'wait', 'Waiting on')}</tr></thead>
+    <tbody>${rows.map(h => `<tr class="click" tabindex="0" data-jr="${h.jr}"><td>${nameCell(h)}</td><td class="nw">${day(h.start)}<span class="sub" style="display:block">in ${plural(h.wd, 'working day', 'working days')}</span></td><td>${esc(h.city)}<span class="sub" style="display:block">${esc(h.country)}</span></td><td>${esc(h.recruiter)}</td><td>${esc(h.pex)}</td><td>${pill(h.t1)}</td><td>${pill(h.t2)}</td><td>${waitCell(h)}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">No hires match.</td></tr>`}</tbody></table></div>
+  </section>`;
+}
+
+// ---------------------------------------------------------------- First 30 days
+function pageFirst() {
+  const f = S.f.first;
+  let base = hires().filter(h => h.started);
+  if (f.win !== 'all') base = base.filter(h => h.start >= addDays(TODAY, -14));
+  if (f.region) base = base.filter(h => h.region === f.region);
+  if (f.rec) base = base.filter(h => h.recruiter === f.rec);
+  const n = s => base.filter(h => h.t3 === s).length;
+  const rows = sortRows(base.filter(h => !f.st || h.t3 === f.st), 'first', {
+    name: h => h.name, start: h => h.start, pex: h => h.pex, t1: h => SEV[lv(h.t1)], t3: h => SEV[lv(h.t3)],
+    wait: h => h.next ? SEV[lv(h.items[h.next].s)] : 9
+  });
+  const codes = ['HIRED', 'RTW2', 'PAY', 'BGC2'];
+  return `
+  <div class="ph"><h1>First 30 days</h1><p>${plural(base.length, 'recent hire', 'recent hires')}. ${n('Overdue')} with something overdue.</p></div>
+  <div class="slicers">
+    ${slicer('f-win', 'Started', 'first.win', f.win, [['all', 'Last 5 weeks'], ['2', 'Last 2 weeks']])}
+    ${slicer('f-region', 'Region', 'first.region', f.region, regionList)}
+    ${isPEX() ? slicer('f-rec', 'Recruiter', 'first.rec', f.rec, recList()) : ''}
+    ${clearBtn('first', f.st)}
+  </div>
+  ${cards('first.st', f.st, [
+    {label: 'Started', n: base.length, val: ''},
+    {label: 'All done', n: n('Done'), s: 'Done', val: 'Done'},
+    {label: 'On track', n: n('On track'), s: 'On track', val: 'On track'},
+    {label: 'Action required', n: n('Action required'), s: 'Action required', val: 'Action required'},
+    {label: 'Overdue', n: n('Overdue'), s: 'Overdue', val: 'Overdue'}])}
+  <section class="v"><h2>After Day 1 checks</h2><p class="sub">Moved to Hired on Day 1, right to work by Day 3, payroll by Day 5, background check part 2 by Day 30.</p>
+    <div class="tw"><table><thead><tr>${th('first', 'name', 'Candidate')}${th('first', 'start', 'Started')}${th('first', 'pex', 'PEX owner')}${th('first', 't1', 'Cleared to start')}${codes.map(c => th('first', '', ITEM[c].short)).join('')}${th('first', 't3', 'After Day 1')}${th('first', 'wait', 'Waiting on')}</tr></thead>
+    <tbody>${rows.map(h => `<tr class="click" tabindex="0" data-jr="${h.jr}"><td>${nameCell(h)}</td><td class="nw">${day(h.start)}<span class="sub" style="display:block">Day ${h.wd}</span></td><td>${esc(h.pex)}</td><td>${pill(h.t1)}</td>${codes.map(c => `<td>${itemCell(h, c)}</td>`).join('')}<td>${pill(h.t3)}</td><td>${waitCell(h)}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">No hires match.</td></tr>`}</tbody></table></div>
+  </section>`;
+}
+
+// ---------------------------------------------------------------- Exceptions
+function pageExc() {
+  const f = S.f.exc;
+  const all = D.exceptions;
+  const open = all.filter(e => e.status === 'Open');
+  const rows = all.filter(e => (f.st === 'All' || e.status === f.st) && (!f.type || e.type === f.type) && (!f.owner || e.owner === f.owner))
+    .sort((a, b) => (a.status === b.status ? 0 : a.status === 'Open' ? -1 : 1) || b.days - a.days);
+  const types = [...new Set(all.map(e => e.type))];
+  const owners = [...new Set(all.map(e => e.owner))];
+  const oldest = Math.max(0, ...open.map(e => e.days));
+  return `
+  <div class="ph"><h1>Exceptions</h1><p>${plural(open.length, 'open exception', 'open exceptions')}. ${open.filter(e => e.when === 'Before start').length} before the start, ${open.filter(e => e.when === 'After start').length} after.</p></div>
+  <div class="slicers">
+    ${slicer('e-st', 'Status', 'exc.st', f.st, [['Open', 'Open'], ['Closed', 'Closed'], ['All', 'All']])}
+    ${slicer('e-type', 'Exception', 'exc.type', f.type, [['', 'All'], ...types.map(t => [t, t])])}
+    ${slicer('e-owner', 'Owner', 'exc.owner', f.owner, [['', 'All'], ...owners.map(o => [o, o])])}
+  </div>
+  ${cards('', '', [
+    {label: 'Open', n: open.length, s: 'At risk'},
+    {label: 'Before the start', n: open.filter(e => e.when === 'Before start').length},
+    {label: 'After the start', n: open.filter(e => e.when === 'After start').length},
+    {label: 'Oldest open, days', n: oldest}])}
+  <section class="v"><h2>Exceptions log</h2><p class="sub">Power Automate opens one when an item is overdue or has an issue. PEX records the decision.</p>
+    <div class="tw"><table><thead><tr><th>Opened</th><th>Candidate</th><th>Start</th><th>Exception</th><th>Owner</th><th>Next step</th><th>Decision</th><th>Days open</th></tr></thead>
+    <tbody>${rows.map(e => `<tr class="click" tabindex="0" data-jr="${e.jr}"><td class="nw">${day(e.opened)}${e.status === 'Closed' ? `<span class="sub" style="display:block">Closed ${day(e.closed)}</span>` : ''}</td><td><b>${esc(e.name)}</b><span class="sub" style="display:block">${esc(e.jr)}</span></td><td class="nw">${day(e.start)}<span class="sub" style="display:block">${esc(e.when)}</span></td><td>${e.status === 'Open' ? ICON.risk.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px;margin-right:6px"') : ''}<b>${esc(e.type)}</b><span class="sub" style="display:block">${esc(e.itemName)}</span></td><td>${esc(e.ownerName)}</td><td style="min-width:260px">${esc(e.next)}</td><td>${esc(e.decision)}</td><td>${e.days === 0 ? 'Today' : e.days}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">No exceptions match.</td></tr>`}</tbody></table></div>
+  </section>`;
+}
+
+// ---------------------------------------------------------------- Candidate
+function pageCand() {
+  const list = hires();
+  if (!list.length) return '<p class="empty">No hires for this view.</p>';
+  const h = list.find(x => x.jr === S.jr) || list.find(x => x.name === 'Olivia Hart') || list[0];
+  S.jr = h.jr;
+  const pick = [...list].sort((a, b) => a.name.localeCompare(b.name)).map(x => [x.jr, `${x.name} (${x.jr})`]);
+  const timing = h.started ? `Started ${day(h.start, true)} · Day ${h.wd}` : `Starts ${day(h.start, true)} · in ${plural(h.wd, 'working day', 'working days')}`;
+  const nx = h.next ? iv(h, h.next) : null;
+  const tile = (k, s, sub) => `<div class="v tile"><div class="k">${esc(k)}</div><div class="val">${ICON[lv(s)]}<span>${esc(s)}</span></div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+  const panel = t => `<section class="v"><h2>${esc(D.tiers[t - 1])}</h2><p class="sub">${esc(D.tierNote[D.tiers[t - 1]])}</p><ul class="items">${D.items.filter(i => i.tier === t).map(i => {
+    const it = iv(h, i.code);
+    return `<li class="${lv(it.s)}">${ICON[lv(it.s)]}<div><div class="r1"><b>${esc(i.name)}</b><span class="due">${esc(dueText(it))}</span></div>${it.detail ? `<div>${esc(it.detail)}</div>` : ''}<div class="sub">${it.s === 'Not needed' ? esc(i.applies) : `${esc(it.ownerName)} · ${esc(i.source)}`}</div></div></li>`;
+  }).join('')}</ul></section>`;
+  const exc = isPEX() ? D.exceptions.filter(e => e.jr === h.jr) : [];
+  return `
+  ${S.back ? `<div class="ph"><button class="back" data-back>‹ Back to ${esc(PAGES.find(p => p.id === S.back).name)}</button></div>` : ''}
+  <div class="slicers">${slicer('pick', 'Hire', 'pick', h.jr, pick)}</div>
+  <section class="v hero">
+    <div><h2>${esc(h.name)}</h2><p>${esc(h.title)} · ${esc(h.city)}, ${esc(h.country)}</p><p>${timing}</p>${h.movedFrom ? `<p class="sub">Start moved from ${day(h.movedFrom)}. Reason: ${esc(h.reason)}.</p>` : ''}</div>
+    <dl class="facts"><div><dt>Recruiter</dt><dd>${esc(h.recruiter)}</dd></div><div><dt>Hiring manager</dt><dd>${esc(h.hm)}</dd></div><div><dt>PEX owner</dt><dd>${esc(h.pex)}</dd></div><div><dt>JR</dt><dd>${esc(h.jr)}</dd></div><div><dt>Workday ID</dt><dd>${esc(h.wid)}</dd></div><div><dt>HR case</dt><dd>${esc(h.hrc)}</dd></div></dl>
+    <p class="contact">Questions about this hire? Ask ${esc(h.pex)} or the PEX email alias.</p>
+  </section>
+  <div class="tiles">
+    ${tile('Cleared to start', h.t1)}${tile('Day 1 ready', h.t2)}${tile('After Day 1', h.t3)}
+    <div class="v tile"><div class="k">Waiting on</div>${nx ? `<div class="val">${ICON[lv(nx.s)]}<span>${esc(ITEM[h.next].name)}</span></div><div class="sub">${esc(nx.ownerName)} · ${esc(lc(dueText(nx, true)))}</div>` : '<div class="val">Nothing open</div>'}</div>
+  </div>
+  ${exc.length ? `<section class="v"><h2>Exceptions for this hire</h2><div class="tw"><table><thead><tr><th>Opened</th><th>Exception</th><th>Owner</th><th>Next step</th><th>Decision</th><th>Status</th></tr></thead><tbody>${exc.map(e => `<tr><td>${day(e.opened)}</td><td><b>${esc(e.type)}</b></td><td>${esc(e.ownerName)}</td><td>${esc(e.next)}</td><td>${esc(e.decision)}</td><td>${esc(e.status)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  <div class="three">${panel(1)}${panel(2)}${panel(3)}</div>`;
+}
+
+// ---------------------------------------------------------------- Full tracker
+function pageFull() {
+  const f = S.f.full;
+  let rows = [...D.hires].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+  if (f.region) rows = rows.filter(h => h.region === f.region);
+  if (f.q) { const q = f.q.toLowerCase(); rows = rows.filter(h => (h.name + ' ' + h.jr).toLowerCase().includes(q)); }
+  const cols = D.trackerCols;
+  return `
+  <div class="ph"><h1>Full tracker</h1><p>Every column PEX tracks today, kept as it is, with the new readiness columns in front.</p></div>
+  <div class="slicers">
+    ${slicer('t-region', 'Region', 'full.region', f.region, regionList)}
+    <label class="sl" for="t-q"><span>Search name or JR</span><input id="t-q" data-f="full.q" value="${esc(f.q)}" autocomplete="off"></label>
+  </div>
+  <section class="v"><h2>${plural(rows.length, 'hire', 'hires')}</h2>
+    <div class="tw"><table class="full"><thead>
+      <tr class="band"><th></th><th class="new" colspan="4">Readiness (new)</th><th colspan="${cols.length}">Today's General OB columns (unchanged)</th></tr>
+      <tr><th>Candidate</th><th>Cleared to start</th><th>Day 1 ready</th><th>After Day 1</th><th>Waiting on</th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(h => `<tr class="click" tabindex="0" data-jr="${h.jr}"><td><b>${esc(h.name)}</b></td><td>${pill(h.t1)}</td><td>${pill(h.t2)}</td><td>${pill(h.t3)}</td><td>${h.next ? esc(ITEM[h.next].name) : '<span class="sub">Nothing open</span>'}</td>${h.tracker.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length + 5}" class="empty">No hires match.</td></tr>`}</tbody></table></div>
+  </section>`;
+}
+
+// ---------------------------------------------------------------- How it works
+function pageHow() {
+  const counts = {};
+  D.items.forEach(i => { counts[i.data] = (counts[i.data] || 0) + 1; });
+  const tier = t => `<section class="v"><h2>${esc(D.tiers[t - 1])}</h2><p class="sub">${esc(D.tierNote[D.tiers[t - 1]])}</p><ul class="items">${D.items.filter(i => i.tier === t).map(i => `<li><div><div class="r1"><b>${esc(i.name)}</b><span class="due">${esc(i.due)}</span></div><div>${esc(i.covers)}.</div><div class="sub">${i.applies !== 'All hires' ? `${esc(i.applies)}. ` : ''}Owner: ${esc(i.owner)}. Source: ${esc(i.source)}.</div><div style="margin-top:3px">${chip(i.data)}</div></div></li>`).join('')}</ul></section>`;
+  return `
+  <div class="ph"><h1>How it works</h1><p>Each hire has up to 13 items. ${counts['In a system'] || 0} are already in a system, ${counts['Partly'] || 0} partly, ${counts['Manual today'] || 0} are manual today.</p></div>
+  <div class="three how">${tier(1)}${tier(2)}${tier(3)}</div>
+  <div class="two">
+    <section class="v"><h2>Item statuses</h2><dl class="kv">${D.itemStatus.map(([s, w]) => `<dt>${pill(s)}</dt><dd>${esc(w)}</dd>`).join('')}</dl>
+      <p class="sub" style="margin-top:10px">T-3 means 3 working days before the start date. Day 3 means the 3rd working day, counting the start date as Day 1.</p></section>
+    <section class="v"><h2>Hire statuses</h2><div class="tw"><table><thead><tr><th>Column</th><th>All done</th><th>Open, nothing due soon</th><th>Something needs action</th><th>Overdue or an issue</th></tr></thead>
+      <tbody>${D.hireStatus.map(([c, ok, bad]) => `<tr><td><b>${esc(c)}</b></td><td>${pill(ok)}</td><td>${pill('On track')}</td><td>${pill('Action required')}</td><td>${pill(bad)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="sub" style="margin-top:10px">Waiting on shows the most urgent open item: an issue first, then overdue, then needs action, then open. Ties go to the earliest due date.</p></section>
+  </div>
+  <section class="v"><h2>Exceptions</h2><div class="tw"><table><thead><tr><th>Exception</th><th>Opens when</th><th>Owner</th><th>Possible decisions</th></tr></thead>
+    <tbody>${D.exceptionTypes.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div></section>
+  <div class="two">
+    <section class="v"><h2>Where the data comes from</h2><dl class="kv">${D.dataStatus.filter(r => r[0] !== 'Calculated').map(([s, w]) => `<dt>${chip(s)}</dt><dd>${esc(w)}</dd>`).join('')}</dl></section>
+    <section class="v"><h2>Not in this version</h2><ul class="plain">${D.later.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="sub" style="margin-top:10px">Recruiters see their own hires only, and see that a check is moving, not what it found.</p></section>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- shell
+const main = document.getElementById('main');
+const tabs = document.getElementById('tabs');
+const tip = document.getElementById('tip');
+const who = document.getElementById('who');
+document.getElementById('meta').textContent = `General hires · Data as of ${day(TODAY, true)}, 09:00 · Made-up data · ${D.version}`;
+who.innerHTML = opts([['PEX', 'PEX team (all hires)'], ...D.recruiters.map(r => [r, `Recruiter: ${r}`])], S.who);
+
+function render() {
+  const pages = PAGES.filter(p => isPEX() || !p.pex);
+  if (!pages.some(p => p.id === S.page)) S.page = 'soon';
+  const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+  main.innerHTML = {soon: pageSoon, first: pageFirst, exc: pageExc, cand: pageCand, full: pageFull, how: pageHow}[S.page]();
+  tabs.innerHTML = pages.map(p => `<button data-tab="${p.id}"${p.id === S.page ? ' aria-current="page"' : ''}>${esc(p.name)}</button>`).join('');
+  tip.hidden = true;
+  if (id && id !== 'who') { const el = document.getElementById(id); if (el) { el.focus(); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); } }
+}
+function go(page, jr) {
+  S.back = page === 'cand' && jr && S.page !== 'cand' ? S.page : page === 'cand' ? S.back : null;
+  if (jr) S.jr = jr;
+  S.page = page;
+  render();
+  window.scrollTo(0, 0);
+}
+function setF(path, v) {
+  if (path === 'pick') { S.jr = v; render(); return; }
+  const [p, k] = path.split('.');
+  S.f[p][k] = v;
+  render();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-card],[data-seg],[data-owner],[data-sort],[data-clear],[data-back],tr[data-jr]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { S.back = null; return go(d.tab); }
+  if (d.back !== undefined) { const b = S.back || 'soon'; S.back = null; S.page = b; render(); return window.scrollTo(0, 0); }
+  if (d.card !== undefined) { if (!d.card) return; const [p, k] = d.card.split('.'); S.f[p][k] = S.f[p][k] === d.val ? '' : d.val; if (p === 'soon') S.f.soon.date = ''; return render(); }
+  if (d.seg) { const [dt, s] = d.seg.split('|'); const f = S.f.soon; const on = f.date === dt && f.st === s; f.date = on ? '' : dt; f.st = on ? '' : s; return render(); }
+  if (d.owner) { const f = S.f.soon; f.owner = f.owner === d.owner ? '' : d.owner; return render(); }
+  if (d.sort) { const [p, k] = d.sort.split('|'); const s = S.sort[p]; if (s.k === k) s.d = -s.d; else { s.k = k; s.d = 1; } return render(); }
+  if (d.clear) { const f = S.f[d.clear]; f.st = ''; if ('owner' in f) f.owner = ''; if ('date' in f) f.date = ''; return render(); }
+  if (d.jr) return go('cand', d.jr);
+});
+document.addEventListener('keydown', e => {
+  const t = e.target.closest && e.target.closest('tr[data-jr]');
+  if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go('cand', t.dataset.jr); }
+});
+document.addEventListener('change', e => {
+  if (e.target === who) { S.who = who.value; S.jr = null; Object.values(S.f).forEach(f => { if ('rec' in f) f.rec = ''; }); return render(); }
+  if (e.target.dataset && e.target.dataset.f && e.target.tagName === 'SELECT') setF(e.target.dataset.f, e.target.value);
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.f && e.target.tagName === 'INPUT') setF(e.target.dataset.f, e.target.value);
+});
+const showTip = el => {
+  tip.textContent = el.dataset.tip;
+  tip.hidden = false;
+  const r = el.getBoundingClientRect();
+  const w = tip.offsetWidth;
+  tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + 'px';
+};
+document.addEventListener('pointerover', e => { const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('pointerout', e => { if (e.target.closest('[data-tip]')) tip.hidden = true; });
+document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('focusout', () => { tip.hidden = true; });
+render();
+}
+</script>
+</body>
+</html>
